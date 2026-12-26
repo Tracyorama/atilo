@@ -1,3 +1,5 @@
+> **Note:** This repo is a fork of [YadominJinta/atilo](https://github.com/YadominJinta/atilo). The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, so some scripts are being tested and changed. Things may not work yet.
+
 # Atilo
 
 A program to install linux on termux  
