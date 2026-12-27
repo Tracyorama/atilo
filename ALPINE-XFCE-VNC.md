@@ -22,11 +22,11 @@ apk add xfce4 xfce4-terminal dbus xrdb adwaita-icon-theme
 ## 3. Make a user
 
 ```bash
-adduser tracyorama
-passwd tracyorama
+adduser yourname
+passwd yourname
 ```
 
-Use a strong password. Then type `exit` to go back to Termux.
+Replace `yourname` with your own user name. Use a strong password. Then type `exit` to go back to Termux.
 
 ## 4. Install VNC in Termux
 
@@ -65,14 +65,18 @@ Copy the script to your Termux home and run it:
 bash ~/alpine-xfce-vnc.sh
 ```
 
-Change `tracyorama` in the script to your own Alpine user name.
+The script asks for your Alpine user name. You can also pass it on the command line:
+
+```bash
+bash ~/alpine-xfce-vnc.sh yourname
+```
 
 Manual steps, from Termux:
 
 ```bash
 vncserver -geometry 1280x720 :1
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
-proot-distro login alpine --user tracyorama --shared-tmp
+proot-distro login alpine --user yourname --shared-tmp
 ```
 
 Inside Alpine:
@@ -113,7 +117,7 @@ export XAUTHORITY=/tmp/xauth
 Alpine has its own `/tmp`, so it cannot reach display `:1`. Log in with shared tmp:
 
 ```bash
-proot-distro login alpine --user tracyorama --shared-tmp
+proot-distro login alpine --user yourname --shared-tmp
 ```
 
 ### `Gtk:ERROR ... Failed to load ...image-missing.svg`, or the desktop crashes and the panel is missing
