@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1110">
+  <title>Alpine GUI on Termux with VNC</title>
+  <meta name="description" content="A simple guide to run an Alpine Linux XFCE desktop in Termux and view it with a VNC app on the same phone.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="kicker">Atilo Guide</p>
+      <h1>Alpine GUI on Termux <span>with VNC</span></h1>
+      <p class="lede">These steps give you an Alpine Linux desktop in Termux. You view it with a VNC app on the same phone. The guide was tested on a Nokia XR20 with Termux from F-Droid, proot-distro, Alpine 3.25.1, XFCE, TigerVNC, and AVNC.</p>
+      <div class="hero-links">
+        <a class="btn primary" href="#steps">Start the steps</a>
+        <a class="btn" href="#troubleshooting">Troubleshooting</a>
+        <a class="btn" href="https://github.com/Tracyorama/atilo/blob/master/ALPINE-XFCE-VNC.md">Plain guide on GitHub</a>
+      </div>
+      <p class="callout"><strong>Before you start:</strong> This GUI guide uses Alpine installed with <code>proot-distro</code>. It is separate from Atilo's own Alpine image install. You do not need Atilo for these steps.</p>
+    </header>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <ul class="check">
+        <li>An Android phone with Termux installed from F-Droid.</li>
+        <li>Internet access to download packages.</li>
+        <li>A VNC viewer app. AVNC from F-Droid works and was used in testing.</li>
+        <li>About 1 GB of free storage for Alpine, XFCE, and the VNC tools.</li>
+        <li>A user name and a strong password for your Alpine user.</li>
+      </ul>
+    </section>
+
+    <section id="steps">
+      <h2>The steps</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-title">Install Alpine</span>
+          <span class="where termux">Run in Termux</span>
+          <p>Install <code>proot-distro</code>, then install Alpine 3.25.1 and log in.</p>
+          <pre><code>pkg install proot-distro
+proot-distro install alpine:3.25.1
+proot-distro login alpine</code></pre>
+        </li>
+
+        <li>
+          <span class="step-title">Install XFCE</span>
+          <span class="where alpine">Run inside Alpine</span>
+          <p>Update the package list and install the desktop, a terminal, and the helper packages.</p>
+          <pre><code>apk update
+apk add xfce4 xfce4-terminal dbus xrdb adwaita-icon-theme</code></pre>
+        </li>
+
+        <li>
+          <span class="step-title">Make a user</span>
+          <span class="where alpine">Run inside Alpine</span>
+          <p>Add your own user and set a password. Replace <code>yourname</code> with the name you want. Use a strong password. Then type <code>exit</code> to go back to Termux.</p>
+          <pre><code>adduser yourname
+passwd yourname</code></pre>
+        </li>
+
+        <li>
+          <span class="step-title">Install VNC in Termux</span>
+          <span class="where termux">Run in Termux</span>
+          <p>Add the X11 repository, install TigerVNC, and set a VNC password. Your viewer asks for this password when you connect.</p>
+          <pre><code>pkg install x11-repo
+pkg install tigervnc
+vncpasswd</code></pre>
+        </li>
+
+        <li>
+          <span class="step-title">Fix the xkb link if vncserver fails</span>
+          <span class="where termux">Run in Termux</span>
+          <p>The <code>vncserver</code> command can stop with this error. It means the keyboard data link is wrong:</p>
+          <pre><code>XKB: Failed to compile keymap
+Fatal server error:
+(EE) Failed to activate virtual core keyboard</code></pre>
+          <p>Point the xkb folder to the keyboard config folder in Termux:</p>
+          <pre><code>rm -rf $PREFIX/share/X11/xkb
+ln -s $PREFIX/share/xkeyboard-config-2 $PREFIX/share/X11/xkb</code></pre>
+        </li>
+
+        <li>
+          <span class="step-title">Start the desktop</span>
+          <span class="where termux">Run in Termux</span>
+          <p>You can use the <code>alpine-xfce-vnc.sh</code> script from the repo, or do the steps by hand.</p>
+          <p>Copy the script to your Termux home folder and run it. The script asks for your Alpine user name. You can also pass the name on the command line:</p>
+          <pre><code>bash ~/alpine-xfce-vnc.sh
+bash ~/alpine-xfce-vnc.sh yourname</code></pre>
+          <p>To do it by hand, start the VNC server from Termux:</p>
+          <pre><code>vncserver -geometry 1280x720 :1
+cp ~/.Xauthority "$PREFIX/tmp/xauth"
+proot-distro login alpine --user yourname --shared-tmp</code></pre>
+          <p>Then run these lines inside Alpine:</p>
+          <pre><code>export GLYCIN_DISABLE_SANDBOX=i-know-the-risks
+export DISPLAY=:1
+export XAUTHORITY=/tmp/xauth
+dbus-launch --exit-with-session startxfce4</code></pre>
+          <p>Keep this terminal open. If you close it, the desktop stops.</p>
+        </li>
+
+        <li>
+          <span class="step-title">Connect</span>
+          <span class="where termux">Use a VNC app</span>
+          <p>Install a VNC viewer. AVNC from F-Droid works. Connect with these settings:</p>
+          <ul class="plain">
+            <li>Host: <code>localhost</code></li>
+            <li>Port: <code>5901</code></li>
+            <li>User name: leave it empty</li>
+            <li>Password: the one you set with <code>vncpasswd</code></li>
+          </ul>
+          <p>In AVNC, set Gesture style to Touchpad. Drag moves the pointer. Tap clicks. Double tap double-clicks. A two-finger tap opens the keyboard and its extra keys.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="trouble">
+        <details class="err" open>
+          <summary><code>XKB: Failed to compile keymap</code> / <code>Failed to activate virtual core keyboard</code></summary>
+          <div class="err-body">
+            <p>The xkb link in Termux is wrong. Fix it in Termux, then start <code>vncserver</code> again:</p>
+            <pre><code>rm -rf $PREFIX/share/X11/xkb
+ln -s $PREFIX/share/xkeyboard-config-2 $PREFIX/share/X11/xkb</code></pre>
+          </div>
+        </details>
+
+        <details class="err">
+          <summary><code>Authorization required, but no authorization protocol specified</code></summary>
+          <div class="err-body">
+            <p>Alpine cannot read the X cookie. Copy it to the shared tmp folder and set <code>XAUTHORITY</code>:</p>
+            <pre><code>cp ~/.Xauthority "$PREFIX/tmp/xauth"
+export XAUTHORITY=/tmp/xauth</code></pre>
+          </div>
+        </details>
+
+        <details class="err">
+          <summary><code>xfce4-session: Cannot open display: .</code> and <code>xrdb: Connection refused</code></summary>
+          <div class="err-body">
+            <p>Alpine has its own <code>/tmp</code>, so it cannot reach display <code>:1</code>. Log in with a shared tmp folder:</p>
+            <pre><code>proot-distro login alpine --user yourname --shared-tmp</code></pre>
+          </div>
+        </details>
+
+        <details class="err">
+          <summary><code>Gtk:ERROR ... Failed to load ...image-missing.svg</code>, or the desktop crashes and the panel is missing</summary>
+          <div class="err-body">
+            <p>The icon loader tries to use bwrap. That does not work inside proot. Start the session with this line before <code>dbus-launch</code>:</p>
+            <pre><code>export GLYCIN_DISABLE_SANDBOX=i-know-the-risks</code></pre>
+          </div>
+        </details>
+
+        <details class="err">
+          <summary><code>xrdb: not found</code></summary>
+          <div class="err-body">
+            <p>The <code>xrdb</code> package is missing. Install it inside Alpine:</p>
+            <pre><code>apk add xrdb</code></pre>
+          </div>
+        </details>
+
+        <details class="err">
+          <summary><code>vncserver -kill :1</code> closes the Alpine session</summary>
+          <div class="err-body">
+            <p>This is normal. Start the VNC server again and log back in to Alpine.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="notes">
+      <h2>Notes</h2>
+      <div class="notes">
+        <ul class="plain">
+          <li><code>proot-distro login</code> runs as root. Use <code>--user</code> to start the desktop as a normal user.</li>
+          <li>The VNC password file is scrambled. If you forget the password, run <code>vncpasswd</code> again to set a new one.</li>
+          <li>Run <code>alpine-xfce-vnc.sh</code> from Termux, not from inside Alpine.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p><a href="https://github.com/Tracyorama/atilo">Atilo on GitHub</a> &middot; <a href="https://github.com/Tracyorama/atilo/blob/master/ALPINE-XFCE-VNC.md">ALPINE-XFCE-VNC.md source guide</a> &middot; <a href="https://github.com/Tracyorama/atilo/blob/master/alpine-xfce-vnc.sh">alpine-xfce-vnc.sh script</a></p>
+      <p>A guide for Tracyorama/atilo. This page has no scripts, no external fonts, and no trackers.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -53,7 +53,7 @@ help             show this help.
 
 ## GUI
 
-[Using GUI on termux](https://yadominjinta.github.io/2018/08/18/GUI-on-termux-EN.html)
+Alpine GUI on Termux with VNC: https://tracyorama.github.io/atilo/
 
 ## Group
 
