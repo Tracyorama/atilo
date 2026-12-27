@@ -47,7 +47,7 @@ help             show this help.
 | CentOS        |    √    |   ×   |   √    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Fedora        |    √    |   √   |   √    |   ×   |
-| Kali          |    √    |   √   |   √    |   √   |
+| Artix         |    √    |   ×   |   √    |   ×   |
 | openSUSE      |    √    |   √   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   √   |
 

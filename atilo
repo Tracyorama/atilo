@@ -5,6 +5,7 @@
 # https://github.com/YadominJinta/atilo/blob/master/CONTRIBUTORS.md Thank you for help.
 
 import os
+import shutil
 import tarfile
 import requests
 import json
@@ -68,6 +69,20 @@ def get_list():
         exit(1)
     return r.json()
 
+def add_docker_auth(url, headers):
+    if 'registry-1.docker.io/v2/' in url:
+        repo = url.split('/v2/', 1)[1].split('/blobs/', 1)[0]
+        try:
+            r = requests.get('https://auth.docker.io/token',
+                params={'service': 'registry.docker.io',
+                        'scope': 'repository:' + repo + ':pull'},
+                headers=headers)
+            if r.status_code == 200:
+                headers['Authorization'] = 'Bearer ' + r.json().get('token', '')
+        except requests.exceptions.ConnectionError:
+            pass
+    return headers
+
 def show_list():
     lists = get_list()
     config = load_local()
@@ -104,7 +119,8 @@ def pull_image(distro):
         print('Skipping download')
     else:
         print('Pulling image')
-        r = requests.get(url,stream=True)
+        headers = add_docker_auth(url, {'User-Agent': 'curl/8.5.0'})
+        r = requests.get(url,stream=True,headers=headers)
         if not r.status_code == 200:
             print('Can''t pull the image')
             print('Network Error')
@@ -129,7 +145,7 @@ def pull_image(distro):
         check_sum(distro=distro,url=check_url,check=infos.get('check'))
     
     if not infos.get('zip') == 'fedora':
-        extract_file(distro,infos.get('zip'))
+        extract_file(distro,infos.get('zip'),infos.get('strip_' + arch, 0))
     else:
         extract_fedora()
     config_image(distro,infos)
@@ -159,17 +175,37 @@ def config_image(distro,infos):
     print('All done')
     print('Run it with atilo run ' + distro)
     
-def extract_file(distro,zip_m):
+def extract_file(distro,zip_m,strip=0):
     distro_path = atilo_home + distro
     file_path = atilo_tmp + distro
     if os.path.isdir(distro_path):
         os.system('chmod -R 777 ' + distro_path)
         os.system('rm -rf ' + distro_path)
 
-    zip_f = tarfile.open(file_path,'r:'+zip_m)
+    zip_f = tarfile.open(file_path,'r:*' if zip_m == 'auto' else 'r:'+zip_m)
     if not os.path.isdir(distro_path):
         os.mkdir(distro_path)
     print('Extracting image')
+    if strip:
+        tmp_path = distro_path + '.tmp'
+        if os.path.isdir(tmp_path):
+            os.system('chmod -R 777 ' + tmp_path)
+            os.system('rm -rf ' + tmp_path)
+        os.mkdir(tmp_path)
+        try:
+            zip_f.extractall(tmp_path,numeric_owner=True,filter='fully_trusted')
+        except TypeError:
+            zip_f.extractall(tmp_path,numeric_owner=True)
+        zip_f.close()
+        tops = os.listdir(tmp_path)
+        if len(tops) == 1 and os.path.isdir(os.path.join(tmp_path,tops[0])):
+            src = os.path.join(tmp_path,tops[0])
+        else:
+            src = tmp_path
+        for name in os.listdir(src):
+            shutil.move(os.path.join(src,name), os.path.join(distro_path,name))
+        shutil.rmtree(tmp_path)
+        return
     try:
         zip_f.extractall(distro_path,numeric_owner=True,filter='fully_trusted')
     except TypeError:

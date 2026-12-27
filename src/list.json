@@ -4,7 +4,7 @@
         "centos",
         "debian",
         "fedora",
-        "kali",
+        "artix",
         "opensuse",
         "ubuntu"
     ],
@@ -43,14 +43,13 @@
         "check": "no",
         "zip": "fedora"
     },
-    "kali": {
-        "version": "latest",
-        "aarch64": "https://github.com/EXALAB/Anlinux-Resources/raw/master/Rootfs/Kali/arm64/kali-rootfs-arm64.tar.xz",
-        "armhf": "https://github.com/EXALAB/Anlinux-Resources/raw/master/Rootfs/Kali/armhf/kali-rootfs-armhf.tar.xz",
-        "amd64": "https://github.com/EXALAB/Anlinux-Resources/raw/master/Rootfs/Kali/amd64/kali-rootfs-amd64.tar.xz",
-        "i386": "https://github.com/EXALAB/Anlinux-Resources/raw/master/Rootfs/Kali/i386/kali-rootfs-i386.tar.xz",
+    "artix": {
+        "version": "rolling",
+        "aarch64": "https://github.com/termux/proot-distro/releases/download/v4.29.0/artix-aarch64-pd-v4.29.0.tar.xz",
+        "strip_aarch64": 1,
+        "amd64": "https://registry-1.docker.io/v2/artixlinux/artixlinux/blobs/sha256:6a7431bdb73f5cd7706acc202dda0c75405cc4b9dcf6949d8a69a7358638998f",
         "check": "no",
-        "zip": "xz"
+        "zip": "auto"
     },
     "opensuse": {
         "version": 15.2,

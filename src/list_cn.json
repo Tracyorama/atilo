@@ -4,7 +4,7 @@
         "centos",
         "debian",
         "fedora",
-        "kali",
+        "artix",
         "opensuse",
         "ubuntu"
     ],
@@ -45,15 +45,13 @@
         "check": "no",
         "zip": "fedora"
     },
-    "kali": {
-        "version": "latest",
-        "lxc": true,
-        "aarch64": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/kali/current/arm64/default/",
-        "armhf": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/kali/current/armhf/default/",
-        "amd64": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/kali/current/amd64/default/",
-        "i386": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/kali/current/i386/default/",
-        "check": "lxc",
-        "zip": "xz"
+    "artix": {
+        "version": "rolling",
+        "aarch64": "https://github.com/termux/proot-distro/releases/download/v4.29.0/artix-aarch64-pd-v4.29.0.tar.xz",
+        "strip_aarch64": 1,
+        "amd64": "https://registry-1.docker.io/v2/artixlinux/artixlinux/blobs/sha256:6a7431bdb73f5cd7706acc202dda0c75405cc4b9dcf6949d8a69a7358638998f",
+        "check": "no",
+        "zip": "auto"
     },
     "opensuse": {
         "version": "Tumbleweed",
