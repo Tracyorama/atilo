@@ -160,6 +160,32 @@ def remove_image(distro):
     with open(atilo_config,'w') as f:
         json.dump(config,indent=4,fp=f)
 
+def fix_artix_pacman(distro_path):
+    conf = distro_path + '/etc/pacman.conf'
+    if not os.path.isfile(conf):
+        return
+    with open(conf) as f:
+        lines = f.readlines()
+    found = False
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if s == 'DisableSandbox':
+            found = True
+        elif s.startswith('#') and s[1:].strip() == 'DisableSandbox':
+            lines[i] = 'DisableSandbox\n'
+            found = True
+    if not found:
+        for i, line in enumerate(lines):
+            if line.strip() == '[options]':
+                lines.insert(i + 1, 'DisableSandbox\n')
+                found = True
+                break
+        if not found:
+            if lines and not lines[-1].endswith('\n'):
+                lines[-1] += '\n'
+            lines.append('\n[options]\nDisableSandbox\n')
+    with open(conf,'w') as f:
+        f.writelines(lines)
 
 def config_image(distro,infos):
     print('Configuring image')
@@ -168,6 +194,8 @@ def config_image(distro,infos):
     with open(resolv_conf,'w') as f:
         f.write('nameserver 1.1.1.1\n')
         f.write('nameserver 8.8.8.8\n')
+    if distro == 'artix':
+        fix_artix_pacman(distro_path)
     config = load_local()
     config.update({distro : infos})
     with open(atilo_config,'w') as f:
