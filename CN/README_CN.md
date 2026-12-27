@@ -21,6 +21,8 @@ chmod +x $PREFIX/bin/atilo
 
 ## 使用方法
 
+**注意：** Atilo 会把每个发行版的副本保存在自己的 `~/.atilo/` 目录中。它不会改动你用 proot-distro 安装的发行版。
+
 ``` bash
 Atilo           2.0
 Usage: atilo [命令] [参数]

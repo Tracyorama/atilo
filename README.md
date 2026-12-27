@@ -23,6 +23,8 @@ chmod +x $PREFIX/bin/atilo
 
 ## Usage
 
+**Note:** Atilo keeps its own copy of each distro in `~/.atilo/`. It does not touch distros you installed with proot-distro.
+
 ``` bash
 atilo [command] [Arguments]
 Atilo           2.0
