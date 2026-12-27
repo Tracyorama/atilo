@@ -2,7 +2,7 @@
 
 > **已更新的发行版**
 >
-> 目前只有 Alpine 已更新。它已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。中文版也同步了 Alpine 的更新。其他发行版与原仓库相同，尚未测试。
+> 目前 Alpine 和 Artix 已更新。Alpine 已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。Artix 取代了 Kali，已在 Termux 的 aarch64 上测试，并为 proot 关闭了 pacman 的沙盒。中文版也有相同的 Alpine 和 Artix 更新。其他发行版与原仓库相同，尚未测试。
 
 # Atilo
 

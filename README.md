@@ -2,7 +2,7 @@
 
 > **Updated distros**
 >
-> Alpine is the only updated distro so far. It is updated to 3.25.1, with the install fixes and tested in Termux. The Chinese copy has the same Alpine update. All other distros are unchanged from the original repo and have not been tested yet.
+> Alpine and Artix are updated so far. Alpine is updated to 3.25.1, with the install fixes and tested in Termux. Artix replaces Kali and was tested on aarch64 in Termux, with pacman's sandbox disabled for proot. The Chinese copy has the same Alpine and Artix updates. All other distros are unchanged from the original repo and have not been tested yet.
 
 # Atilo
 
