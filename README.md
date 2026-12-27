@@ -55,9 +55,9 @@ help             show this help.
 
 Alpine GUI on Termux with VNC: https://tracyorama.github.io/atilo/
 
-## Group
+## Link in Bio
 
-Telegram:[Termux Group ZH_CN](https://t.me/joinchat/EBPa7EI3VrfhsRu-6iJ1yw)
+[My link in Bio](https://llclickpro.com/Bio-Tracyorama/) · [Made with FreeBuff](https://freebuff.com/?ref=ref-1340a096-294b-403e-978a-1e81b0ed0ea7&via=rewards_link)
 
 ## My Other Projects
 
