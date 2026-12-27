@@ -197,6 +197,11 @@ def fix_gentoo_portage(distro_path):
         'FEATURES': 'FEATURES="-sandbox -usersandbox -ipc-sandbox -network-sandbox -pid-sandbox"\n',
         'MAKEOPTS': 'MAKEOPTS="-j1"\n'
     }
+    arch = check_arch()
+    if arch == 'aarch64':
+        wanted['ACCEPT_KEYWORDS'] = 'ACCEPT_KEYWORDS="~arm64"\n'
+    elif arch == 'armhf':
+        wanted['ACCEPT_KEYWORDS'] = 'ACCEPT_KEYWORDS="~arm"\n'
     found = set()
     for i, line in enumerate(lines):
         for key in wanted:
@@ -205,7 +210,7 @@ def fix_gentoo_portage(distro_path):
                 found.add(key)
     if lines and not lines[-1].endswith('\n'):
         lines[-1] += '\n'
-    for key in ('FEATURES', 'MAKEOPTS'):
+    for key in wanted:
         if key not in found:
             lines.append(wanted[key])
     with open(conf,'w') as f:
@@ -369,6 +374,11 @@ def run_image(arg):
         exit(1)
     distro_path = atilo_home + distro
     infos = config.get(distro)
+    if distro == 'gentoo':
+        l2s_dir = distro_path + '/.l2s'
+        if not os.path.isdir(l2s_dir):
+            os.makedirs(l2s_dir)
+        os.environ['PROOT_L2S_DIR'] = l2s_dir
     command = ''
     command += 'proot'
     command += ' --link2symlink'
