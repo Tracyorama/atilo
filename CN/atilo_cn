@@ -60,7 +60,7 @@ def load_local():
 
 def get_list():
     try:
-        r = requests.get('https://cdn.jsdelivr.net/gh/YadominJinta/atilo@master/src/list_cn.json')
+        r = requests.get('https://raw.githubusercontent.com/Tracyorama/atilo/master/src/list_cn.json')
     except requests.exceptions.ConnectionError:
         print('无法连接到GitHub，可能需要代理')
         exit(1)
@@ -188,7 +188,11 @@ def extract_file(distro,zip_m):
     if not os.path.isdir(distro_path):
         os.mkdir(distro_path)
     print('解压镜像中')
-    zip_f.extractall(distro_path,numeric_owner=True)
+    try:
+        zip_f.extractall(distro_path,numeric_owner=True,filter='fully_trusted')
+    except TypeError:
+        zip_f.extractall(distro_path,numeric_owner=True)
+    zip_f.close()
 
 def extract_fedora():
     file_path = atilo_tmp+ 'fedora'
@@ -198,12 +202,18 @@ def extract_fedora():
     for i in zip_f.getnames():
         if 'layer.tar' in i:
             zip_name = i
-    zip_f.extract(zip_name,atilo_tmp)
+    try:
+        zip_f.extract(zip_name,atilo_tmp,filter='fully_trusted')
+    except TypeError:
+        zip_f.extract(zip_name,atilo_tmp)
     zip_f.close()
     zip_f = tarfile.open(atilo_tmp + zip_name,'r')
     if not os.path.isdir(distro_path):
         os.mkdir(distro_path)
-    zip_f.extractall(distro_path,numeric_owner=True)
+    try:
+        zip_f.extractall(distro_path,numeric_owner=True,filter='fully_trusted')
+    except TypeError:
+        zip_f.extractall(distro_path,numeric_owner=True)
     
 
 def check_sum(distro,url,check):

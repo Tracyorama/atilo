@@ -7,8 +7,10 @@
 ## 安装
 
 ``` bash
-echo "deb [trusted=yes arch=all] https://yadominjinta.github.io/files/ termux extras" >> $PREFIX/etc/apt/sources.list.d/atilo.list
-apt update && apt install atilo-cn
+pkg install python python-pip proot curl
+pip install requests tqdm prettytable beautifulsoup4
+curl -fsSL https://raw.githubusercontent.com/Tracyorama/atilo/master/CN/atilo_cn -o $PREFIX/bin/atilo
+chmod +x $PREFIX/bin/atilo
 ```
 
 ## 使用方法
