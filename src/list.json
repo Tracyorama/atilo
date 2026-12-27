@@ -3,7 +3,7 @@
         "alpine",
         "centos",
         "debian",
-        "fedora",
+        "gentoo",
         "artix",
         "opensuse",
         "ubuntu"
@@ -35,13 +35,15 @@
         "check": "sha256",
         "zip": "xz"
     },
-    "fedora": {
-        "version": 33,
-        "aarch64": "https://dl.fedoraproject.org/pub/fedora/linux/releases/33/Container/aarch64/images/Fedora-Container-Base-33-1.2.aarch64.tar.xz",
-        "amd64": "https://dl.fedoraproject.org/pub/fedora/linux/releases/33/Container/x86_64/images/Fedora-Container-Base-33-1.2.x86_64.tar.xz",
-        "armhf": "https://dl.fedoraproject.org/pub/fedora/linux/releases/33/Container/armhfp/images/Fedora-Container-Base-33-1.2.armhfp.tar.xz",
+    "gentoo": {
+        "version": "20261221",
+        "aarch64": "https://registry-1.docker.io/v2/gentoo/stage3/blobs/sha256:49369b98b2c4117e25f2c50f0db1823f51e9ecf04ed4069507d135f8dd57ac4b",
+        "armhf": "https://registry-1.docker.io/v2/gentoo/stage3/blobs/sha256:53f03f7fdac6147d564e6b8eee2f8abd32eb688e40202cf8cbbc86fef3d77602",
+        "amd64": "https://registry-1.docker.io/v2/gentoo/stage3/blobs/sha256:2f68cdaa39b3536168107a6ac3c5dab3dba4ffae075645dc1c274e14d0fbe156",
+        "i386": "https://registry-1.docker.io/v2/gentoo/stage3/blobs/sha256:18701b3be8d3817d6dcb6611b1d78f85b7267999fff5088ede092c45752cc59f",
         "check": "no",
-        "zip": "fedora"
+        "zip": "auto",
+        "skip_dev": true
     },
     "artix": {
         "version": "rolling",

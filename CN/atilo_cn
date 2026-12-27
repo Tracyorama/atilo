@@ -150,7 +150,7 @@ def pull_image(distro):
         check_sum(distro=distro,url=check_url,check=infos.get('check'))
     
     if not infos.get('zip') == 'fedora':
-        extract_file(distro,infos.get('zip'),infos.get('strip_' + arch, 0))
+        extract_file(distro,infos.get('zip'),infos.get('strip_' + arch, 0),infos.get('skip_dev', False))
     else:
         extract_fedora()
     config_image(distro,infos)
@@ -204,6 +204,30 @@ def fix_artix_pacman(distro_path):
     with open(conf,'w') as f:
         f.writelines(lines)
 
+def fix_gentoo_portage(distro_path):
+    conf = distro_path + '/etc/portage/make.conf'
+    if not os.path.isfile(conf):
+        return
+    with open(conf) as f:
+        lines = f.readlines()
+    wanted = {
+        'FEATURES': 'FEATURES="-sandbox -usersandbox -ipc-sandbox -network-sandbox -pid-sandbox"\n',
+        'MAKEOPTS': 'MAKEOPTS="-j1"\n'
+    }
+    found = set()
+    for i, line in enumerate(lines):
+        for key in wanted:
+            if line.strip().startswith(key + '='):
+                lines[i] = wanted[key]
+                found.add(key)
+    if lines and not lines[-1].endswith('\n'):
+        lines[-1] += '\n'
+    for key in ('FEATURES', 'MAKEOPTS'):
+        if key not in found:
+            lines.append(wanted[key])
+    with open(conf,'w') as f:
+        f.writelines(lines)
+
 def config_image(distro,infos):
     print('配置镜像中')
     distro_path = atilo_home + distro
@@ -215,6 +239,8 @@ def config_image(distro,infos):
         f.write('nameserver 8.8.8.8\n')
     if distro == 'artix':
         fix_artix_pacman(distro_path)
+    if distro == 'gentoo':
+        fix_gentoo_portage(distro_path)
     config = load_local()
     config.update({distro : infos})
     with open(atilo_config,'w') as f:
@@ -222,7 +248,7 @@ def config_image(distro,infos):
     print('一切完成')
     print('使用 atilo run ' + distro + ' 来运行')
     
-def extract_file(distro,zip_m,strip=0):
+def extract_file(distro,zip_m,strip=0,skip_dev=False):
     distro_path = atilo_home + distro
     file_path = atilo_tmp + distro
     if os.path.isdir(distro_path):
@@ -233,6 +259,9 @@ def extract_file(distro,zip_m,strip=0):
     if not os.path.isdir(distro_path):
         os.mkdir(distro_path)
     print('解压镜像中')
+    members = None
+    if skip_dev:
+        members = [m for m in zip_f.getmembers() if not m.isdev()]
     if strip:
         tmp_path = distro_path + '.tmp'
         if os.path.isdir(tmp_path):
@@ -240,9 +269,9 @@ def extract_file(distro,zip_m,strip=0):
             os.system('rm -rf ' + tmp_path)
         os.mkdir(tmp_path)
         try:
-            zip_f.extractall(tmp_path,numeric_owner=True,filter='fully_trusted')
+            zip_f.extractall(tmp_path,numeric_owner=True,filter='fully_trusted',members=members)
         except TypeError:
-            zip_f.extractall(tmp_path,numeric_owner=True)
+            zip_f.extractall(tmp_path,numeric_owner=True,members=members)
         zip_f.close()
         tops = os.listdir(tmp_path)
         if len(tops) == 1 and os.path.isdir(os.path.join(tmp_path,tops[0])):
@@ -254,9 +283,9 @@ def extract_file(distro,zip_m,strip=0):
         shutil.rmtree(tmp_path)
         return
     try:
-        zip_f.extractall(distro_path,numeric_owner=True,filter='fully_trusted')
+        zip_f.extractall(distro_path,numeric_owner=True,filter='fully_trusted',members=members)
     except TypeError:
-        zip_f.extractall(distro_path,numeric_owner=True)
+        zip_f.extractall(distro_path,numeric_owner=True,members=members)
     zip_f.close()
 
 def extract_fedora():
