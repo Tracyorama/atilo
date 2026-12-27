@@ -98,11 +98,11 @@ def pull_image(distro):
     if arch not in infos.keys():
         print(distro + ' not suppoer your arch')
         exit(1)
+    url = infos.get(arch)
     if os.path.isfile(distro_tmp):
         print(distro + ' already downloaded')
         print('Skipping download')
     else:
-        url = infos.get(arch)
         print('Pulling image')
         r = requests.get(url,stream=True)
         if not r.status_code == 200:
