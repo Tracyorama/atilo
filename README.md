@@ -11,8 +11,10 @@ A program to install linux on termux
 ## Installation
 
 ``` bash
-echo "deb [trusted=yes arch=all] https://yadominjinta.github.io/files/ termux extras" >> $PREFIX/etc/apt/sources.list.d/atilo.list
-apt update && apt install atilo
+pkg install python python-pip proot curl
+pip install requests tqdm prettytable
+curl -fsSL https://raw.githubusercontent.com/Tracyorama/atilo/master/atilo -o $PREFIX/bin/atilo
+chmod +x $PREFIX/bin/atilo
 ```
 
 ## Usage
