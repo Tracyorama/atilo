@@ -1,3 +1,9 @@
+> **注意：** 本仓库是 [YadominJinta/atilo](https://github.com/YadominJinta/atilo) 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，所以部分脚本仍在测试和修改中。有些功能可能还不能用。
+
+> **已更新的发行版**
+>
+> 目前只有 Alpine 已更新。它已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。中文版也同步了 Alpine 的更新。其他发行版与原仓库相同，尚未测试。
+
 # Atilo
 
 在Termux安装Linux
@@ -35,30 +41,33 @@ help             帮助
 | 发行版        | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
 | Alpine        |    √    |   √   |   √    |   √   |
-| CentOS        |    √    |   √   |   √    |   √   |
+| CentOS        |    √    |   ×   |   √    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Fedora        |    √    |   √   |   √    |   ×   |
 | Artix         |    √    |   ×   |   √    |   ×   |
-| openSUSE      |    √    |   ×   |   √    |   √   |
+| openSUSE      |    √    |   √   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   √   |
+
+## Alpine
+
+自定义选项见[这里](https://github.com/Tracyorama/termux-keyboard-and-display)。
+
+另请注意，apk 软件包中已没有 Neofetch，你可以考虑改用 Hyfetch。
 
 ## 图形
 
-[在termux上开启图形化](https://yadominjinta.github.io/2018/07/30/GUI-on-termux.html)
+在 Termux 上用 VNC 运行 Alpine 图形界面：https://tracyorama.github.io/atilo/
 
-## 群组
+## 个人链接
 
-QQ:[Termux社](https://jq.qq.com/?_wv=1027&k=5jGvbsU)  
-Telegram:[Termux Group ZH_CN](https://t.me/joinchat/EBPa7EI3VrfhsRu-6iJ1yw)
+[我的个人链接](https://llclickpro.com/Bio-Tracyorama/) · [Made with FreeBuff](https://freebuff.com/?ref=ref-1340a096-294b-403e-978a-1e81b0ed0ea7&via=rewards_link)
 
-## 相关项目
+## 我的其他项目
 
-**[EXALAB/AnLinux-App](https://github.com/EXALAB/AnLinux-App)**: APP to help install Linux on termux.  
-**[sdrausty/TermuxArch](https://github.com/sdrausty/TermuxArch)**: Arch install script  
-**[Neo-Oli/termux-ubuntu](https://github.com/Neo-Oli/termux-ubuntu)**: Ubuntu chroot on termux  
-**[Hax4us/Nethunter-In-Termux](https://github.com/Hax4us/Nethunter-In-Termux)**: Install Kali nethunter (Kali Linux) in your termux application without rooted phone  
-**[nmilosev/termux-fedora](https://github.com/nmilosev/termux-fedora)**: A script to install a Fedora chroot into Termux  
-**[sp4rkie/debian-on-termux](https://github.com/sp4rkie/debian-on-termux)**: Install Debian 9 (stretch) on your Android smartphone
-**[Hax4us/TermuxAlpine](https://github.com/Hax4us/TermuxAlpine)**: Use TermuxAlpine.sh calling to install Alpine Linux in Termux on Android
-
-**[Proot简明手册](https://github.com/myfreess/Mytermuxdoc/wiki/Proot)**:帮助Termux用户编写proot脚本的简明指南
+1. [Tracyorama.github.io](https://github.com/Tracyorama/Tracyorama.github.io) - 我的终端风格个人网站 https://tracyorama.github.io 的源码
+2. [Tracyorama](https://github.com/Tracyorama/Tracyorama) - 我的 GitHub 个人主页 README
+3. [termux-keyboard-and-display](https://github.com/Tracyorama/termux-keyboard-and-display) - Termux 键盘和显示指南
+4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux 指南
+5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Termux 的 Discordian 日期工具
+6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Termux 的 Thelema 时间工具
+7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema 时间工具
