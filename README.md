@@ -62,7 +62,9 @@ Telegram:[Termux Group ZH_CN](https://t.me/joinchat/EBPa7EI3VrfhsRu-6iJ1yw)
 ## My Other Projects
 
 1. [Tracyorama.github.io](https://github.com/Tracyorama/Tracyorama.github.io) - source for my terminal-style personal site at https://tracyorama.github.io
-2. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux guide
+2. [Tracyorama](https://github.com/Tracyorama/Tracyorama) - my GitHub profile README
 3. [termux-keyboard-and-display](https://github.com/Tracyorama/termux-keyboard-and-display) - Termux keyboard and display guide
-4. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Discordian date tool for Termux
-5. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema time tool
+4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux guide
+5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Discordian date tool for Termux
+6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Thelema time tool for Termux
+7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema time tool
