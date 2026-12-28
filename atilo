@@ -340,6 +340,7 @@ def check_sum_ubuntu(distro,url):
         input(a)
         if not a == 'y':
             print('Exiting')
+            os.remove(file_path)
             exit(1)
     sum_calc = hashlib.md5()
     total_size = os.path.getsize(file_path)
