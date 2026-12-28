@@ -374,7 +374,7 @@ def run_image(arg):
         exit(1)
     distro_path = atilo_home + distro
     infos = config.get(distro)
-    if distro == 'gentoo':
+    if distro in ('gentoo', 'opensuse'):
         l2s_dir = distro_path + '/.l2s'
         if not os.path.isdir(l2s_dir):
             os.makedirs(l2s_dir)
