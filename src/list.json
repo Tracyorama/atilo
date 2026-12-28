@@ -21,6 +21,7 @@
     },
     "void": {
         "version": "20250202",
+        "shell": "bash",
         "aarch64": "https://repo-default.voidlinux.org/live/current/void-aarch64-ROOTFS-20250202.tar.xz",
         "armhf": "https://repo-default.voidlinux.org/live/current/void-armv7l-ROOTFS-20250202.tar.xz",
         "amd64": "https://repo-default.voidlinux.org/live/current/void-x86_64-ROOTFS-20250202.tar.xz",
