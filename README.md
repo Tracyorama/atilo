@@ -61,6 +61,8 @@ For customization options, [see here](https://github.com/Tracyorama/termux-keybo
 
 One thing worth noting is that Neofetch is no longer available in apk packages, so you might want to replace it with Hyfetch.
 
+![Atilo Alpine XFCE desktop](docs/alpine-desktop.png)
+
 ## GUI
 
 Alpine GUI on Termux with VNC: https://tracyorama.github.io/atilo/
