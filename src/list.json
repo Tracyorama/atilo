@@ -57,11 +57,12 @@
         "zip": "auto"
     },
     "opensuse": {
-        "version": 15.2,
-        "aarch64": "http://download.opensuse.org/ports/aarch64/distribution/leap/15.2/appliances/openSUSE-Leap-15.2-ARM-JeOS.aarch64-rootfs.aarch64.tar.xz",
-        "armhf": "http://download.opensuse.org/ports/armv7hl/distribution/leap/15.2/appliances/openSUSE-Leap-15.2-ARM-JeOS.armv7-rootfs.armv7l.tar.xz",
-        "check": "sha256",
-        "zip": "xz"
+        "version": "16.1",
+        "aarch64": "https://registry-1.docker.io/v2/opensuse/leap/blobs/sha256:6b0ab95cfc70a1350ad4e32e4e627599c4e72583fbe0c71c3cc2f358869a6899",
+        "amd64": "https://registry-1.docker.io/v2/opensuse/leap/blobs/sha256:3e99213e5b5647e1623e4491363fa0cdede492289be806ba9fe48c2ca0ea6046",
+        "check": "no",
+        "zip": "auto",
+        "skip_dev": true
     },
     "ubuntu": {
         "version": "26.04",
