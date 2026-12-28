@@ -340,7 +340,6 @@ def check_sum_ubuntu(distro,url):
         input(a)
         if not a == 'y':
             print('Exiting')
-            os.remove(file_path)
             exit(1)
     sum_calc = hashlib.md5()
     total_size = os.path.getsize(file_path)
@@ -387,6 +386,7 @@ def run_image(arg):
 #   command += ' -b /sdcard'
 #   command += ' -b /system'
 #   command += ' -b /data/data/com.termux/files/home'
+    command += ' -b ' + os.getenv('PREFIX', '/data/data/com.termux/files/usr') + '/tmp:/tmp'
     command += ' -w /root'
     command += ' /usr/bin/env -i'
     command += ' HOME=/root'
