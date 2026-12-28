@@ -76,4 +76,4 @@ help             帮助
 4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux 指南
 5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Termux 的 Discordian 日期工具
 6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Termux 的 Thelema 时间工具
-7. [thelematime](https://github.com/Tracyorama/thelematime) - Termux 的 Thelema 时间工具
+7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema 时间工具
