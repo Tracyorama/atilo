@@ -1,13 +1,14 @@
-# Alpine XFCE desktop on Termux with VNC
+# Alpine XFCE desktop on Termux with VNC (Atilo)
 
-These steps give you an Alpine Linux desktop in Termux. You view it with a VNC app on the same phone. Tested on a Nokia XR20 with Termux from F-Droid, proot-distro, Alpine 3.25.1, XFCE, TigerVNC and AVNC.
+These steps give you an Atilo Alpine desktop in Termux. You view it with a VNC app on the same phone. Tested on a Nokia XR20 with Termux from F-Droid, Atilo, Alpine 3.25.1, XFCE, TigerVNC and AVNC.
 
-## 1. Install Alpine
+## 1. Install Alpine with Atilo
+
+Atilo's image list pins Alpine 3.25.1.
 
 ```bash
-pkg install proot-distro
-proot-distro install alpine:3.25.1
-proot-distro login alpine
+atilo pull alpine
+atilo run alpine
 ```
 
 ## 2. Install XFCE
@@ -76,10 +77,16 @@ Manual steps, from Termux:
 ```bash
 vncserver -geometry 1280x720 :1
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
-proot-distro login alpine --user yourname --shared-tmp
+atilo run alpine
 ```
 
-Inside Alpine:
+Inside Alpine, switch to your user:
+
+```bash
+su - yourname
+```
+
+Then start the session:
 
 ```bash
 export GLYCIN_DISABLE_SANDBOX=i-know-the-risks
@@ -105,19 +112,22 @@ In AVNC, set Gesture style to Touchpad. Drag moves the pointer, tap clicks, doub
 
 ### `Authorization required, but no authorization protocol specified`
 
-Alpine cannot read the X cookie. Copy it to the shared tmp folder and set `XAUTHORITY`:
+Alpine cannot read the X cookie. Copy it to Termux's tmp folder and set `XAUTHORITY`:
 
 ```bash
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
 export XAUTHORITY=/tmp/xauth
 ```
 
+Atilo's `run` shares Termux's tmp folder with `/tmp` inside Alpine, so `/tmp/xauth` is the same file on both sides.
+
 ### `xfce4-session: Cannot open display: .` and `xrdb: Connection refused`
 
-Alpine has its own `/tmp`, so it cannot reach display `:1`. Log in with shared tmp:
+Alpine cannot reach display `:1`. Atilo's `run` shares Termux's tmp folder with `/tmp` inside Alpine, so start Alpine with Atilo, then switch to your user:
 
 ```bash
-proot-distro login alpine --user yourname --shared-tmp
+atilo run alpine
+su - yourname
 ```
 
 ### `Gtk:ERROR ... Failed to load ...image-missing.svg`, or the desktop crashes and the panel is missing
@@ -136,10 +146,11 @@ apk add xrdb
 
 ### `vncserver -kill :1` closes the Alpine session
 
-That is normal. Start the VNC server again and log back in to Alpine.
+That is normal. Start the VNC server again and run `atilo run alpine` again.
 
 ## Notes
 
-- `proot-distro login` runs as root. Use `--user` to start the desktop as a normal user.
+- `atilo run alpine` starts Alpine as root. Use `su - yourname` inside Alpine to start the desktop as a normal user.
+- Atilo's `run` binds Termux's `$PREFIX/tmp` to `/tmp` inside every distro. This gives Alpine the shared tmp folder that the desktop needs.
 - The VNC password file is scrambled. If you forget it, run `vncpasswd` again to set a new one.
 - Run the script from Termux, not from inside Alpine.

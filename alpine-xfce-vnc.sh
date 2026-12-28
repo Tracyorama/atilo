@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Start XFCE in Alpine (proot-distro) on the Termux TigerVNC display.
+# Start XFCE in Atilo's Alpine on the Termux TigerVNC display.
 # Usage: bash alpine-xfce-vnc.sh [alpine-username]
 # Run from Termux. If no user name is given, the script asks for it.
 
@@ -15,4 +15,4 @@ sleep 1
 
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
 
-proot-distro login alpine --user "$ALPINE_USER" --shared-tmp -- /bin/bash -c 'export GLYCIN_DISABLE_SANDBOX=i-know-the-risks DISPLAY=:1 XAUTHORITY=/tmp/xauth; dbus-launch --exit-with-session startxfce4'
+atilo run alpine "'su - $ALPINE_USER -c \"export GLYCIN_DISABLE_SANDBOX=i-know-the-risks DISPLAY=:1 XAUTHORITY=/tmp/xauth; dbus-launch --exit-with-session startxfce4\"'"
