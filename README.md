@@ -2,7 +2,7 @@
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo and Debian are updated so far. Alpine is updated to 3.25.1, with the install fixes and tested in Termux. Artix replaces Kali and was tested on aarch64 in Termux, with pacman's sandbox disabled for proot. Gentoo replaces Fedora. Gentoo was tested on aarch64 in Termux with pull, run, emerge --sync and emerge app-misc/hello. Debian is updated from 10 to 13 slim (trixie). Debian was tested on aarch64 in Termux with pull, run, apt update and apt install hello. The Chinese copy has the same Alpine, Artix, Gentoo and Debian updates. All other distros are unchanged from the original repo and have not been tested yet.
+> Alpine, Artix, Gentoo, Debian and Ubuntu are updated so far. Alpine is updated to 3.25.1, with the install fixes and tested in Termux. Artix replaces Kali and was tested on aarch64 in Termux, with pacman's sandbox disabled for proot. Gentoo replaces Fedora. Gentoo was tested on aarch64 in Termux with pull, run, emerge --sync and emerge app-misc/hello. Debian is updated from 10 to 13 slim (trixie). Debian was tested on aarch64 in Termux with pull, run, apt update and apt install hello. Ubuntu is updated from 20.04 to 26.04 LTS using Docker Hub's official Ubuntu image. Ubuntu was tested on aarch64 in Termux with pull, run, apt update and apt install hello. The Chinese copy has the same Alpine, Artix, Gentoo, Debian and Ubuntu updates. All other distros are unchanged from the original repo and have not been tested yet.
 
 # Atilo
 
@@ -51,7 +51,7 @@ help             show this help.
 | Gentoo        |    √    |   √   |   √    |   √   |
 | Artix         |    √    |   ×   |   √    |   ×   |
 | openSUSE      |    √    |   √   |   ×    |   ×   |
-| Ubuntu        |    √    |   √   |   √    |   √   |
+| Ubuntu        |    √    |   √   |   √    |   ×   |
 
 ## Alpine
 
