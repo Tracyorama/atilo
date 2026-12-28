@@ -1,4 +1,4 @@
-> **注意：** 本仓库是 [YadominJinta/atilo](https://github.com/YadominJinta/atilo) 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，所以部分脚本仍在测试和修改中。有些功能可能还不能用。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本。发行版已更新，其中一些已替换。七个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >

@@ -1,4 +1,4 @@
-> **Note:** This repo is a fork of [YadominJinta/atilo](https://github.com/YadominJinta/atilo). The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, so some scripts are being tested and changed. Things may not work yet.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup. The distros have been updated, and some are replaced. All seven are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
