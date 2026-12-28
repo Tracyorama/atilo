@@ -21,6 +21,8 @@ curl -fsSL https://raw.githubusercontent.com/Tracyorama/atilo/master/atilo -o $P
 chmod +x $PREFIX/bin/atilo
 ```
 
+**Note:** If you used the original Atilo before, remove the old script first with `rm $PREFIX/bin/atilo`, then run the install steps above. Distros pulled with the old script may need `atilo remove <distro>` and a fresh pull from this repo, because the old settings are saved.
+
 ## Usage
 
 **Note:** Atilo keeps its own copy of each distro in `~/.atilo/`. It does not touch distros you installed with proot-distro.

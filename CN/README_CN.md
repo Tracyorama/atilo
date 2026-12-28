@@ -19,6 +19,8 @@ curl -fsSL https://raw.githubusercontent.com/Tracyorama/atilo/master/CN/atilo_cn
 chmod +x $PREFIX/bin/atilo
 ```
 
+**注意：** 如果你以前用过原版 Atilo，请先用 `rm $PREFIX/bin/atilo` 删除旧脚本，然后运行上面的安装步骤。用旧脚本拉取的发行版可能需要运行 `atilo remove <发行版>` 并从此仓库重新拉取，因为旧设置已被保存。
+
 ## 使用方法
 
 **注意：** Atilo 会把每个发行版的副本保存在自己的 `~/.atilo/` 目录中。它不会改动你用 proot-distro 安装的发行版。
