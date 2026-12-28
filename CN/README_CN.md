@@ -2,7 +2,7 @@
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix 和 Gentoo 已更新。Alpine 已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。Artix 取代了 Kali，已在 Termux 的 aarch64 上测试，并为 proot 关闭了 pacman 的沙盒。Gentoo 取代了 Fedora。Gentoo 已在 Termux 的 aarch64 上测试，包括 pull、run、emerge --sync 和 emerge app-misc/hello。中文版也有相同的 Alpine、Artix 和 Gentoo 更新。其他发行版与原仓库相同，尚未测试。
+> 目前 Alpine、Artix、Gentoo 和 Debian 已更新。Alpine 已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。Artix 取代了 Kali，已在 Termux 的 aarch64 上测试，并为 proot 关闭了 pacman 的沙盒。Gentoo 取代了 Fedora。Gentoo 已在 Termux 的 aarch64 上测试，包括 pull、run、emerge --sync 和 emerge app-misc/hello。Debian 已从 10 更新到 13 slim（trixie）。Debian 已在 Termux 的 aarch64 上测试，包括 pull、run、apt update 和 apt install hello。中文版也有相同的 Alpine、Artix、Gentoo 和 Debian 更新。其他发行版与原仓库相同，尚未测试。
 
 # Atilo
 
