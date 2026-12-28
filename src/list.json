@@ -27,13 +27,13 @@
         "zip": "xz"
     },
     "debian": {
-        "version": 10,
-        "aarch64": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-arm64v8/buster/slim/rootfs.tar.xz",
-        "armhf": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-arm32v7/buster/slim/rootfs.tar.xz",
-        "amd64": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-amd64/buster/slim/rootfs.tar.xz",
-        "i386": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-i386/buster/slim/rootfs.tar.xz",
-        "check": "sha256",
-        "zip": "xz"
+        "version": 13,
+        "aarch64": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-arm64v8/trixie/slim/oci/blobs/rootfs.tar.gz",
+        "armhf": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-arm32v7/trixie/slim/oci/blobs/rootfs.tar.gz",
+        "amd64": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-amd64/trixie/slim/oci/blobs/rootfs.tar.gz",
+        "i386": "https://github.com/debuerreotype/docker-debian-artifacts/raw/dist-i386/trixie/slim/oci/blobs/rootfs.tar.gz",
+        "check": "no",
+        "zip": "gz"
     },
     "gentoo": {
         "version": "20261221",
