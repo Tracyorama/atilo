@@ -72,6 +72,8 @@ bash ~/alpine-xfce-vnc.sh
 bash ~/alpine-xfce-vnc.sh yourname
 ```
 
+注意：脚本进入 Atilo Alpine 只是为了启动桌面。它不会给你 Alpine 命令提示符。需要一个提示符时，另开一个 Termux 会话，运行 `atilo run alpine`，然后运行 `su - <你的用户名>`。你也可以打开 XFCE 桌面内的终端应用。终端会话会一直占用，直到桌面关闭。脚本退出时会打印一行 `Desktop closed.`。它打印的警告是正常的。
+
 手动步骤，在 Termux 中运行：
 
 ```bash
