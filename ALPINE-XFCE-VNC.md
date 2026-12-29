@@ -72,6 +72,8 @@ The script asks for your Alpine user name. You can also pass it on the command l
 bash ~/alpine-xfce-vnc.sh yourname
 ```
 
+Note: the script enters Atilo Alpine only to start the desktop. It gives you no Alpine command prompt. For a prompt, open another Termux session and run `atilo run alpine`, then `su - <your user name>`. You can also open the terminal app inside the XFCE desktop. The terminal session stays busy until the desktop closes. The script exits with a `Desktop closed.` line. The warnings it prints are normal.
+
 Manual steps, from Termux:
 
 ```bash
