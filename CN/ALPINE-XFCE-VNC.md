@@ -148,6 +148,16 @@ apk add xrdb
 
 这是正常的。再次启动 VNC 服务器，并再次运行 `atilo run alpine`。
 
+### `vncserver` 因 Signal 9 退出
+
+Signal 9 表示 Android 在 Termux 或 VNC 服务器处于后台时终止了它。
+
+- 在 Termux 中，启动 VNC 之前运行 `termux-wake-lock`，并保持 Termux 通知显示。
+- 在手机 设置、应用、Termux、电池 中选择 Unrestricted（不受限制）。
+- 在开发者选项中打开 "Disable child process restrictions"（停用子进程限制）。把 "Background process limit"（后台进程限制）保持在 Standard limit（标准限制）。
+- 使用桌面时保持 Termux 终端打开。不要把 Termux 划掉。
+- 崩溃后，过期的锁可能阻止 vncserver 启动。用 `rm -f $PREFIX/tmp/.X1-lock $PREFIX/tmp/.X11-unix/X1` 清除它，然后再次运行 `vncserver -geometry 1280x720 :1`。
+
 ## 说明
 
 - `atilo run alpine` 以 root 启动 Alpine。在 Alpine 中用 `su - yourname` 以普通用户启动桌面。
