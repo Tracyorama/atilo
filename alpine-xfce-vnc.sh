@@ -16,3 +16,5 @@ sleep 1
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
 
 atilo run alpine "'su - $ALPINE_USER -c \"export GLYCIN_DISABLE_SANDBOX=i-know-the-risks DISPLAY=:1 XAUTHORITY=/tmp/xauth; dbus-launch --exit-with-session startxfce4\"'"
+
+echo "Desktop closed."
