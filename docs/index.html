@@ -171,6 +171,20 @@ su - yourname</code></pre>
             <p>This is normal. Start the VNC server again and run <code>atilo run alpine</code> again.</p>
           </div>
         </details>
+
+        <details class="err">
+          <summary><code>vncserver</code> dies with Signal 9</summary>
+          <div class="err-body">
+            <p>Signal 9 means Android killed Termux or the VNC server while it was in the background.</p>
+            <ul class="plain">
+              <li>In Termux, run <code>termux-wake-lock</code> before you start VNC, and leave the Termux notification showing.</li>
+              <li>In phone Settings, Apps, Termux, Battery, pick Unrestricted.</li>
+              <li>In Developer options, turn on "Disable child process restrictions". Leave "Background process limit" at Standard limit.</li>
+              <li>Keep the Termux terminal open while you use the desktop. Do not swipe Termux away.</li>
+              <li>After a crash, a stale lock can stop vncserver from starting. Clear it with <code>rm -f $PREFIX/tmp/.X1-lock $PREFIX/tmp/.X11-unix/X1</code>, then run <code>vncserver -geometry 1280x720 :1</code> again.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
