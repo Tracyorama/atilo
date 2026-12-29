@@ -89,7 +89,7 @@ ln -s $PREFIX/share/xkeyboard-config-2 $PREFIX/share/X11/xkb</code></pre>
           <p>Copy the script to your Termux home folder and run it. The script asks for your Alpine user name. You can also pass the name on the command line:</p>
           <pre><code>bash ~/alpine-xfce-vnc.sh
 bash ~/alpine-xfce-vnc.sh yourname</code></pre>
-          <p><strong>Note:</strong> the script enters Atilo Alpine only to start the desktop. It gives you no Alpine command prompt. For a prompt, open another Termux session and run <code>atilo run alpine</code>, then <code>su - &lt;your user name&gt;</code>. You can also open the terminal app inside the XFCE desktop. The terminal session stays busy until the desktop closes. The script exits with a <code>Desktop closed.</code> line. The warnings it prints are normal.</p>
+          <p><strong>Note:</strong> the script enters Atilo Alpine only to start the desktop you view in VNC (AVNC on this phone). It gives you no Alpine command prompt. For a prompt, open another Termux session and run <code>atilo run alpine</code>, then <code>su - &lt;your user name&gt;</code>. You can also open the terminal app inside the XFCE desktop. The terminal session stays busy until the desktop closes. The script exits with a <code>Desktop closed.</code> line. The warnings it prints are normal.</p>
           <p>To do it by hand, start the VNC server from Termux, then enter Alpine with Atilo:</p>
           <pre><code>vncserver -geometry 1280x720 :1
 cp ~/.Xauthority "$PREFIX/tmp/xauth"
