@@ -148,6 +148,16 @@ apk add xrdb
 
 That is normal. Start the VNC server again and run `atilo run alpine` again.
 
+### `vncserver` dies with Signal 9
+
+Signal 9 means Android killed Termux or the VNC server while it was in the background.
+
+- In Termux, run `termux-wake-lock` before you start VNC, and leave the Termux notification showing.
+- In phone Settings, Apps, Termux, Battery, pick Unrestricted.
+- In Developer options, turn on "Disable child process restrictions". Leave "Background process limit" at Standard limit.
+- Keep the Termux terminal open while you use the desktop. Do not swipe Termux away.
+- After a crash, a stale lock can stop vncserver from starting. Clear it with `rm -f $PREFIX/tmp/.X1-lock $PREFIX/tmp/.X11-unix/X1`, then run `vncserver -geometry 1280x720 :1` again.
+
 ## Notes
 
 - `atilo run alpine` starts Alpine as root. Use `su - yourname` inside Alpine to start the desktop as a normal user.
