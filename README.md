@@ -43,6 +43,18 @@ clean            clean tmps
 help             show this help.
 ```
 
+## System maintenance
+
+Keep your package list and search index fresh with a few commands:
+
+- `emaint --sync` updates your package list. Run it at most once a day.
+- `eix-update` rebuilds the eix search index. Run it after a sync.
+- `emerge --sync` does the same job as `emaint --sync`. Use one or the other.
+
+Gentoo asks users not to sync more than once a day. Too many syncs can get you temporarily blocked from the servers.
+
+Be patient. A sync and compiling packages can take a while, especially on a phone.
+
 ## Support Linux
 
 | Distribution  | aarch64 |  arm  | x86_64 | i686  |
