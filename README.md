@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup. The distros have been updated, and some are replaced. All seven are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup. The distros have been updated, and some are replaced. All eight are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Ubuntu, Void and openSUSE are updated so far. Alpine is updated to 3.25.1, with the install fixes and tested in Termux. Artix replaces Kali and was tested on aarch64 in Termux, with pacman's sandbox disabled for proot. Gentoo replaces Fedora. Gentoo was tested on aarch64 in Termux with pull, run, emerge --sync and emerge app-misc/hello. Debian is updated from 10 to 13 slim (trixie). Debian was tested on aarch64 in Termux with pull, run, apt update and apt install hello. Ubuntu is updated from 20.04 to 26.04 LTS using Docker Hub's official Ubuntu image. Ubuntu was tested on aarch64 in Termux with pull, run, apt update and apt install hello. Void replaces CentOS. Void uses bash as the root shell, because Void's /bin/sh (dash) does not accept --login. Void was tested on aarch64 in Termux with pull, run, xbps-install hello and hello. openSUSE is updated to Leap 16.1 using Docker Hub's official image. openSUSE was tested on aarch64 in Termux with pull, run, zypper refresh and zypper install tree. The Chinese copy has the same Alpine, Artix, Gentoo, Debian, Ubuntu, Void and openSUSE updates.
+> Alpine, Artix, Gentoo, Debian, Ubuntu, Void, openSUSE and Slackware are updated so far. Alpine is updated to 3.25.1, with the install fixes and tested in Termux. Artix replaces Kali and was tested on aarch64 in Termux, with pacman's sandbox disabled for proot. Gentoo replaces Fedora. Gentoo was tested on aarch64 in Termux with pull, run, emerge --sync and emerge app-misc/hello. Debian is updated from 10 to 13 slim (trixie). Debian was tested on aarch64 in Termux with pull, run, apt update and apt install hello. Ubuntu is updated from 20.04 to 26.04 LTS using Docker Hub's official Ubuntu image. Ubuntu was tested on aarch64 in Termux with pull, run, apt update and apt install hello. Void replaces CentOS. Void uses bash as the root shell, because Void's /bin/sh (dash) does not accept --login. Void was tested on aarch64 in Termux with pull, run, xbps-install hello and hello. openSUSE is updated to Leap 16.1 using Docker Hub's official image. openSUSE was tested on aarch64 in Termux with pull, run, zypper refresh and zypper install tree. Slackware 15.0+ (Current), aarch64 only, tested on arm64. It uses the official Slackware AArch64 miniroot. Slackware was tested on aarch64 in Termux with pull, run, slackpkg update and slackpkg install nano (nano 9.4). Before installing packages, the slackpkg mirror https://slackware.uk/slackwarearm/slackwareaarch64-current/ is enabled by Atilo. The Chinese copy has the same Alpine, Artix, Gentoo, Debian, Ubuntu, Void, openSUSE and Slackware updates.
 
 # Atilo
 
@@ -66,6 +66,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Artix         |    √    |   ×   |   √    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
+| Slackware     |    √    |   ×   |   ×    |   ×   |
 
 ## Alpine
 
