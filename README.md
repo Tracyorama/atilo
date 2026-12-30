@@ -10,7 +10,7 @@ A program to install linux on termux
 
 ![Test](https://github.com/YadominJinta/atilo/workflows/Test/badge.svg)
   
-中文用户[点这里](https://github.com/Tracyorama/atilo/blob/master/CN/README_CN.md)
+中文用户[点击这里](https://github.com/Tracyorama/atilo/blob/master/CN/README_CN.md)
 
 ## Installation
 
