@@ -10,7 +10,7 @@ A program to install linux on termux
 
 ![Test](https://github.com/YadominJinta/atilo/workflows/Test/badge.svg)
   
-中文用户[点击这里](https://github.com/Tracyorama/atilo/blob/master/CN/README_CN.md)
+中文用户[点这里](https://github.com/Tracyorama/atilo/blob/master/CN/README_CN.md)
 
 ## Installation
 
@@ -43,12 +43,12 @@ clean            clean tmps
 help             show this help.
 ```
 
-## System maintenance
+## Note on Gentoo System Maintenance
 
 Keep your package list and search index fresh with a few commands:
 
 - `emaint --sync` updates your package list. Run it at most once a day.
-- `eix-update` rebuilds the eix search index. Run it after a sync.
+- `eix-update` rebuilds the eix search index. Run it after a sync. This only works if you installed eix first.
 - `emerge --sync` does the same job as `emaint --sync`. Use one or the other.
 
 Gentoo asks users not to sync more than once a day. Too many syncs can get you temporarily blocked from the servers.
