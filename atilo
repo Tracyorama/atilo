@@ -216,19 +216,6 @@ def fix_gentoo_portage(distro_path):
     with open(conf,'w') as f:
         f.writelines(lines)
 
-def fix_slackware_mirrors(distro_path):
-    conf = distro_path + '/etc/slackpkg/mirrors'
-    if not os.path.isfile(conf):
-        return
-    with open(conf) as f:
-        lines = f.readlines()
-    for i, line in enumerate(lines):
-        s = line.strip()
-        if s.startswith('#https://slackware.uk'):
-            lines[i] = s[1:] + '\n'
-    with open(conf,'w') as f:
-        f.writelines(lines)
-
 def config_image(distro,infos):
     print('Configuring image')
     distro_path = atilo_home + distro
@@ -240,8 +227,6 @@ def config_image(distro,infos):
         fix_artix_pacman(distro_path)
     if distro == 'gentoo':
         fix_gentoo_portage(distro_path)
-    if distro == 'slackware':
-        fix_slackware_mirrors(distro_path)
     config = load_local()
     config.update({distro : infos})
     with open(atilo_config,'w') as f:
