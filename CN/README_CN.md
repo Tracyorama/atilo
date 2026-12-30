@@ -70,6 +70,8 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 另请注意，apk 软件包中已没有 Neofetch，你可以考虑改用 Hyfetch。
 
+![Atilo Alpine XFCE 桌面](../docs/alpine-desktop.png)
+
 ## 图形
 
 在 Termux 上用 VNC 运行 Alpine 图形界面（使用 Atilo）：https://tracyorama.github.io/atilo/
