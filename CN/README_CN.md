@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本。发行版已更新，其中一些已替换。八个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本。发行版已更新，其中一些已替换。九个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE 和 Slackware 已更新。Alpine 已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。Artix 取代了 Kali，已在 Termux 的 aarch64 上测试，并为 proot 关闭了 pacman 的沙盒。Gentoo 取代了 Fedora。Gentoo 已在 Termux 的 aarch64 上测试，包括 pull、run、emerge --sync 和 emerge app-misc/hello。Debian 已从 10 更新到 13 slim（trixie）。Debian 已在 Termux 的 aarch64 上测试，包括 pull、run、apt update 和 apt install hello。Ubuntu 已从 20.04 更新到 26.04 LTS，使用 Docker Hub 的官方 Ubuntu 镜像。Ubuntu 已在 Termux 的 aarch64 上测试，包括 pull、run、apt update 和 apt install hello。Void 取代了 CentOS。Void 使用 bash 作为 root 的 shell，因为 Void 的 /bin/sh（dash）不接受 --login。Void 已在 Termux 的 aarch64 上测试，包括 pull、run、xbps-install hello 和 hello。openSUSE 已更新到 Leap 16.1，使用 Docker Hub 的官方镜像。openSUSE 已在 Termux 的 aarch64 上测试，包括 pull、run、zypper refresh 和 zypper install tree。Slackware 15.0+ (Current)，仅支持 aarch64，已在 arm64 上测试。它使用官方的 Slackware AArch64 miniroot。Slackware 已在 Termux 的 aarch64 上测试，包括 pull、run、ping、slackpkg update 和 slackpkg install。安装软件包前，Atilo 会启用 slackpkg 镜像 https://slackware.uk/slackwarearm/slackwareaarch64-current/。slackpkg install 测试安装的是 plasma-nano，因为名称 nano 匹配到了 plasma-nano。Nano 本身没有安装。中文版也有相同的 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE 和 Slackware 更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE、Slackware 和 Chimera 已更新。Alpine 已更新到 3.25.1，带有安装修复，并在 Termux 中测试过。Artix 取代了 Kali，已在 Termux 的 aarch64 上测试，并为 proot 关闭了 pacman 的沙盒。Gentoo 取代了 Fedora。Gentoo 已在 Termux 的 aarch64 上测试，包括 pull、run、emerge --sync 和 emerge app-misc/hello。Debian 已从 10 更新到 13 slim（trixie）。Debian 已在 Termux 的 aarch64 上测试，包括 pull、run、apt update 和 apt install hello。Ubuntu 已从 20.04 更新到 26.04 LTS，使用 Docker Hub 的官方 Ubuntu 镜像。Ubuntu 已在 Termux 的 aarch64 上测试，包括 pull、run、apt update 和 apt install hello。Void 取代了 CentOS。Void 使用 bash 作为 root 的 shell，因为 Void 的 /bin/sh（dash）不接受 --login。Void 已在 Termux 的 aarch64 上测试，包括 pull、run、xbps-install hello 和 hello。openSUSE 已更新到 Leap 16.1，使用 Docker Hub 的官方镜像。openSUSE 已在 Termux 的 aarch64 上测试，包括 pull、run、zypper refresh 和 zypper install tree。Slackware 15.0+ (Current)，仅支持 aarch64，已在 arm64 上测试。它使用官方的 Slackware AArch64 miniroot。Slackware 已在 Termux 的 aarch64 上测试，包括 pull、run、ping、slackpkg update 和 slackpkg install。安装软件包前，Atilo 会启用 slackpkg 镜像 https://slackware.uk/slackwarearm/slackwareaarch64-current/。slackpkg install 测试安装的是 plasma-nano，因为名称 nano 匹配到了 plasma-nano。Nano 本身没有安装。 Chimera Linux 20261103，仅支持 aarch64，已在 arm64 上测试。它使用官方的 Chimera Linux aarch64 完整 rootfs。URL 文件名带有构建日期 20261103，所以 Chimera 更新时需要更新这个地址。Chimera 已在 Termux 的 aarch64 上手动测试，包括 pull、run 和 apk update。rootfs 默认没有 bash，且它的 /bin/sh 不接受 --login，所以 Atilo 会在配置时安装 bash。中文版也有相同的 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE、Slackware 和 Chimera 更新。
 
 # Atilo
 
@@ -64,6 +64,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
+| Chimera       |    √    |   ×   |   ×    |   ×   |
 
 ## Alpine
 
@@ -90,5 +91,5 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 3. [termux-keyboard-and-display](https://github.com/Tracyorama/termux-keyboard-and-display) - Termux 键盘和显示指南
 4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux 指南
 5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Termux 的 Discordian 日期工具
-6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Termux 的 Thelema 时间工具
+6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Thelema 时间工具 for Termux
 7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema 时间工具
