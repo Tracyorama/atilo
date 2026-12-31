@@ -47,6 +47,13 @@ Notes for each updated distro. All tests ran on aarch64 in Termux unless stated 
 - Before installing packages, Atilo enables the slackpkg mirror https://slackware.uk/slackwarearm/slackwareaarch64-current/.
 - The slackpkg install test installed plasma-nano, because the name nano matches plasma-nano. Nano itself was not installed.
 
+## Adélie
+
+- Version 1.0-beta6 (Dec 2024, still beta), aarch64 only, tested on arm64.
+- Uses the official Adélie Linux 1.0-beta6 aarch64 full rootfs.
+- Tested on Tracy's Nokia XR20 (aarch64, Termux) on Dec 31, 2026 with pull, run, apk update and apk add nano.
+- Adélie is musl based with apk and OpenRC. The package repos are already set in the rootfs.
+
 ## Chimera
 
 - Version 20261103, aarch64 only, tested on arm64.

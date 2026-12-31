@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。九个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE、Slackware 和 Chimera 已更新。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE、Slackware、Chimera 和 Adélie 已更新。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -65,6 +65,9 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | Ubuntu        |    √    |   √   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
+| Adélie        |    √    |   ×   |   ×    |   ×   |
+
+Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
 ## Alpine
 

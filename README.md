@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All nine are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All ten are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Ubuntu, Void, openSUSE, Slackware and Chimera are updated so far. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Ubuntu, Void, openSUSE, Slackware, Chimera and Adélie are updated so far. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -68,6 +68,9 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Ubuntu        |    √    |   √   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
+| Adélie        |    √    |   ×   |   ×    |   ×   |
+
+Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
 ## Alpine
 
