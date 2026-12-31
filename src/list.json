@@ -7,9 +7,10 @@
         "artix",
         "opensuse",
         "ubuntu",
-        "slackware"
+        "slackware",
+        "chimera"
     ],
-    "update": "2026-12-30",
+    "update": "2026-12-31",
     "alpine": {
         "version": "3.25.1",
         "shell": "ash",
@@ -81,6 +82,14 @@
         "aarch64": "https://slackware.uk/slackwarearm/slackwarearm-devtools/minirootfs/roots/slackaarch64-current-miniroot_21Dec26.tar.xz",
         "check": "no",
         "zip": "xz",
+        "skip_dev": true
+    },
+    "chimera": {
+        "version": "20261103",
+        "shell": "bash",
+        "aarch64": "https://repo.chimera-linux.org/live/latest/chimera-linux-aarch64-ROOTFS-20261103-full.tar.gz",
+        "check": "no",
+        "zip": "gz",
         "skip_dev": true
     }
 }
