@@ -91,5 +91,5 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 3. [termux-keyboard-and-display](https://github.com/Tracyorama/termux-keyboard-and-display) - Termux 键盘和显示指南
 4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux 指南
 5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Termux 的 Discordian 日期工具
-6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Thelema 时间工具 for Termux
+6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Termux 的 Thelema 时间工具
 7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema 时间工具
