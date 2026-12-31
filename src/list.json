@@ -71,7 +71,6 @@
         "aarch64": "https://registry-1.docker.io/v2/library/ubuntu/blobs/sha256:d9711e48cf8a570448c902531a4a78152b15f65dbcdf76b79b0234c293a89628",
         "armhf": "https://registry-1.docker.io/v2/library/ubuntu/blobs/sha256:fe7f57c154efa6dbc07c454c47ac807a22741ad3fde7421ca016d2e0cf6a4c5f",
         "amd64": "https://registry-1.docker.io/v2/library/ubuntu/blobs/sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
-        "i386": "https://partner-images.canonical.com/core/focal/current/ubuntu-focal-core-cloudimg-i386-root.tar.gz",
         "check": "no",
         "zip": "auto",
         "skip_dev": true
