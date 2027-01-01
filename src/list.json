@@ -10,7 +10,8 @@
         "slackware",
         "chimera",
         "adelie",
-        "devuan"
+        "devuan",
+        "manjaro"
     ],
     "update": "2026-12-31",
     "alpine": {
@@ -107,6 +108,14 @@
         "strip_aarch64": 1,
         "check": "no",
         "zip": "xz",
+        "skip_dev": true
+    },
+    "manjaro": {
+        "version": "20261102",
+        "shell": "bash",
+        "aarch64": "https://github.com/manjaro-arm/rootfs/releases/download/20261102/Manjaro-ARM-aarch64-latest.tar.gz",
+        "check": "no",
+        "zip": "gz",
         "skip_dev": true
     }
 }

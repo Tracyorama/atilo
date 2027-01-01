@@ -242,6 +242,27 @@ def fix_chimera_bash(distro_path):
     cmd += ' >/dev/null 2>&1'
     os.system(cmd)
 
+def fix_manjaro_keyring(distro_path):
+    if os.path.isdir(distro_path + '/etc/pacman.d/gnupg'):
+        return
+    tmp = os.getenv('PREFIX', '/data/data/com.termux/files/usr') + '/tmp'
+    cmd = 'proot --link2symlink -S ' + distro_path
+    cmd += ' -b ' + tmp + ':/tmp'
+    cmd += ' -w /root /usr/bin/env -i'
+    cmd += ' HOME=/root LANG=C.UTF-8'
+    cmd += ' PATH=/bin:/usr/bin:/sbin:/usr/sbin'
+    os.system(cmd + ' /usr/bin/pacman-key --init >/dev/null 2>&1')
+    keyring = distro_path + '/usr/share/pacman/keyrings'
+    names = []
+    for name in ['archlinuxarm', 'manjaro-arm', 'manjaro']:
+        if os.path.isfile(keyring + '/' + name + '.gpg'):
+            names.append(name)
+    if not names:
+        return
+    cmd += ' /usr/bin/pacman-key --populate ' + ' '.join(names)
+    cmd += ' >/dev/null 2>&1'
+    os.system(cmd)
+
 def config_image(distro,infos):
     print('Configuring image')
     distro_path = atilo_home + distro
@@ -257,6 +278,8 @@ def config_image(distro,infos):
         fix_slackware_mirrors(distro_path)
     if distro == 'chimera':
         fix_chimera_bash(distro_path)
+    if distro == 'manjaro':
+        fix_manjaro_keyring(distro_path)
     config = load_local()
     config.update({distro : infos})
     with open(atilo_config,'w') as f:
@@ -325,7 +348,6 @@ def extract_fedora():
     except TypeError:
         zip_f.extractall(distro_path,numeric_owner=True)
     
-
 def check_sum(distro,url,check):
     print('Checking file integrity')
     r = requests.get(url)
