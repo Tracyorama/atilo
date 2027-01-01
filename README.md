@@ -55,7 +55,7 @@ Gentoo asks users not to sync more than once a day. Too many syncs can get you t
 
 Be patient. A sync and compiling packages can take a while, especially on a phone.
 
-## Support Linux
+## Distro support chart for CPU architectures
 
 | Distribution  | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
