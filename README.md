@@ -72,7 +72,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
-**Note:** No distro here runs systemd. Service commands like systemctl will not work in Termux or in Atilo.
+**Note:** Debian, Ubuntu and openSUSE use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
 
 ## Artix
 
