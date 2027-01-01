@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十一个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Ubuntu、Void、openSUSE、Slackware、Chimera 和 Adélie 已更新。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera 和 Adélie 已更新。Devuan 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -61,6 +61,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | Artix         |    √    |   ×   |   √    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
+| Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
@@ -78,6 +79,19 @@ Artix 使用 OpenRC 管理服务。
 ## Gentoo
 
 这里的 Gentoo 使用 OpenRC。
+
+## Devuan
+
+Devuan 是没有 systemd 的 Debian。它使用 apt 管理软件包，并且没有 systemd，因此 systemctl 这类服务命令在这里无法使用。
+
+``` bash
+atilo pull devuan
+atilo run devuan
+```
+
+arm64 的 Devuan 镜像由第三方构建（PocketLinux 基础 rootfs，由 Devuan 软件包制作），因为 Devuan 自己的 Docker 镜像只有 amd64。
+
+已在 Termux 的 aarch64 上测试：pull 和 run 进入 Devuan GNU/Linux 6（excalibur）的 root 提示符，`apt update` 正常，`apt install hello` 后运行 `hello` 输出 Hello, world!。
 
 ## Alpine
 

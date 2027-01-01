@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All ten are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All eleven are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Ubuntu, Void, openSUSE, Slackware, Chimera and Adélie are updated so far. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera and Adélie are updated so far. Devuan is tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -64,6 +64,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Artix         |    √    |   ×   |   √    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
+| Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
@@ -81,6 +82,19 @@ Artix uses OpenRC for services.
 ## Gentoo
 
 Gentoo uses OpenRC here.
+
+## Devuan
+
+Devuan is Debian without systemd. It uses apt for packages, and it has no systemd, so service commands like systemctl do not work here.
+
+``` bash
+atilo pull devuan
+atilo run devuan
+```
+
+The arm64 Devuan image is a third-party build (PocketLinux base rootfs, made from Devuan packages). Devuan's own Docker images are amd64 only.
+
+Tested on aarch64 in Termux: pull and run reached the root prompt in Devuan GNU/Linux 6 (excalibur), `apt update` worked, and `apt install hello` followed by `hello` printed Hello, world!.
 
 ## Alpine
 
