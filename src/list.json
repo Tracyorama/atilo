@@ -9,7 +9,8 @@
         "ubuntu",
         "slackware",
         "chimera",
-        "adelie"
+        "adelie",
+        "devuan"
     ],
     "update": "2026-12-31",
     "alpine": {
@@ -98,5 +99,14 @@
         "aarch64": "https://distfiles.adelielinux.org/adelie/1.0-beta6/iso/adelie-rootfs-full-aarch64-1.0-beta6-20241223.txz",
         "check": "no",
         "zip": "xz"
+    },
+    "devuan": {
+        "version": "6 (excalibur)",
+        "shell": "bash",
+        "aarch64": "https://github.com/sanketg2112/PocketLinux-OpenSource/releases/download/bases/pocketlinux-base-devuan-excalibur-aarch64-20261212.tar.xz",
+        "strip_aarch64": 1,
+        "check": "no",
+        "zip": "xz",
+        "skip_dev": true
     }
 }
