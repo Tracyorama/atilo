@@ -250,8 +250,10 @@ def fix_manjaro_keyring(distro_path):
     cmd += ' -b ' + tmp + ':/tmp'
     cmd += ' -w /root /usr/bin/env -i'
     cmd += ' HOME=/root LANG=C.UTF-8'
-    cmd += ' PATH=/bin:/usr/bin:/sbin:/usr/sbin'
-    os.system(cmd + ' /usr/bin/pacman-key --init >/dev/null 2>&1')
+    cmd += ' PATH=/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/usr/local/sbin'
+    cmd += ' TERM=xterm-256color'
+    os.unsetenv('LD_PRELOAD')
+    os.system(cmd + ' /usr/bin/pacman-key --init')
     keyring = distro_path + '/usr/share/pacman/keyrings'
     names = []
     for name in ['archlinuxarm', 'manjaro-arm', 'manjaro']:
@@ -260,7 +262,6 @@ def fix_manjaro_keyring(distro_path):
     if not names:
         return
     cmd += ' /usr/bin/pacman-key --populate ' + ' '.join(names)
-    cmd += ' >/dev/null 2>&1'
     os.system(cmd)
 
 def config_image(distro,infos):
