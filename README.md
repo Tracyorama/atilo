@@ -59,16 +59,16 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 | Distribution  | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
+| Adélie        |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
-| Void          |    √    |   √   |   √    |   √   |
+| Artix         |    √    |   ×   |   √    |   ×   |
+| Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Gentoo        |    √    |   √   |   √    |   √   |
-| Artix         |    √    |   ×   |   √    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
-| Ubuntu        |    √    |   √   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
-| Chimera       |    √    |   ×   |   ×    |   ×   |
-| Adélie        |    √    |   ×   |   ×    |   ×   |
+| Ubuntu        |    √    |   √   |   √    |   ×   |
+| Void          |    √    |   √   |   √    |   √   |
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 

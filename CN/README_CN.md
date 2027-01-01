@@ -56,16 +56,16 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 | 发行版        | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
+| Adélie        |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
-| Void          |    √    |   √   |   √    |   √   |
+| Artix         |    √    |   ×   |   √    |   ×   |
+| Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Gentoo        |    √    |   √   |   √    |   √   |
-| Artix         |    √    |   ×   |   √    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
-| Ubuntu        |    √    |   √   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
-| Chimera       |    √    |   ×   |   ×    |   ×   |
-| Adélie        |    √    |   ×   |   ×    |   ×   |
+| Ubuntu        |    √    |   √   |   √    |   ×   |
+| Void          |    √    |   √   |   √    |   √   |
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
