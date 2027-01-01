@@ -69,6 +69,16 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
+**注意：** 这里的发行版都不运行 systemd。systemctl 这类服务命令在 Termux 和 Atilo 中都无法使用。
+
+## Artix
+
+Artix 使用 OpenRC 管理服务。
+
+## Gentoo
+
+这里的 Gentoo 使用 OpenRC。
+
 ## Alpine
 
 自定义选项见[这里](https://github.com/Tracyorama/termux-keyboard-and-display)。
