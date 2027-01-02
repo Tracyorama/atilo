@@ -13,7 +13,8 @@
         "devuan",
         "manjaro",
         "almalinux",
-        "openmandriva"
+        "openmandriva",
+        "bredos"
     ],
     "update": "2026-12-31",
     "alpine": {
@@ -132,6 +133,14 @@
         "version": "25.06 (ROME) Rolling",
         "shell": "bash",
         "aarch64": "https://registry-1.docker.io/v2/openmandriva/minimal/blobs/sha256:5a3be0b5f0753ee6256bb007aa17baed21944923f4527db56c057bd404aba3d1",
+        "check": "no",
+        "zip": "auto",
+        "skip_dev": true
+    },
+    "bredos": {
+        "version": "Rolling (2026-01-20)",
+        "shell": "bash",
+        "aarch64": "https://registry-1.docker.io/v2/bredos/bredos/blobs/sha256:dd9a932346e1f2ab6ae325c307eafaea3b9cf37325089f7f651dbb9f8d76a63c",
         "check": "no",
         "zip": "auto",
         "skip_dev": true
