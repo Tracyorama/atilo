@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All fourteen are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All fifteen are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie, Manjaro, AlmaLinux and OpenMandriva are updated so far. Devuan, Manjaro, AlmaLinux and OpenMandriva are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie, Manjaro, AlmaLinux, OpenMandriva and BredOS are updated so far. Devuan, Manjaro, AlmaLinux, OpenMandriva and BredOS are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -63,6 +63,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | AlmaLinux     |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
 | Artix         |    √    |   ×   |   √    |   ×   |
+| bredos        |    √    |   ×   |   ×    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Devuan        |    √    |   ×   |   ×    |   ×   |
@@ -76,7 +77,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
-**Note:** Debian, Ubuntu, openSUSE, Manjaro, AlmaLinux and OpenMandriva use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
+**Note:** Debian, Ubuntu, openSUSE, Manjaro, AlmaLinux, OpenMandriva and BredOS use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
 
 ## Artix
 
@@ -158,6 +159,28 @@ dnf install -y tree
 The image is OpenMandriva ROME Rolling 25.06 from the official openmandriva/minimal Docker image. OpenMandriva only offers an aarch64 server image. There is no aarch64 desktop ISO.
 
 Tested on aarch64 in Termux: pull and run reached the root prompt (bash-5.2#), `dnf install -y tree` installed tree, and `tree --version` printed tree v2.3.2.
+
+## BredOS
+
+BredOS uses systemd, so service commands like systemctl do not work here. It is Arch-based and built for ARM. It uses pacman for packages.
+
+``` bash
+atilo pull bredos
+atilo run bredos
+```
+
+The first time you use BredOS, set up the pacman keyring. This is manual, like Manjaro. The BredOS rootfs ships without the keyring set up, so this is needed once after a fresh pull. Run these commands inside BredOS, at the root prompt:
+
+``` bash
+pacman-key --init
+pacman-key --populate bredos
+```
+
+Then `pacman -Sy` and install packages as normal.
+
+The image is BredOS Rolling (2026-01-20) from the official bredos/bredos arm64 Docker image on Docker Hub. The image has two layers. Atilo uses the first layer only. The second layer only adds the user bred and a locale.
+
+Tested on aarch64 in Termux: pull and run reached the root prompt. Run by hand inside BredOS, the two keyring commands worked, `pacman -Sy` synced, and tree installed. `tree --version` printed tree v2.1.0.
 
 ## Alpine
 
