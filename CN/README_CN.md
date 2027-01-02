@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十一个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十二个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera 和 Adélie 已更新。Devuan 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie 和 Manjaro 已更新。Devuan 和 Manjaro 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -63,6 +63,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | Debian        |    √    |   √   |   √    |   √   |
 | Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
+| Manjaro       |    √    |   ×   |   ×    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
@@ -70,7 +71,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
-**注意：** Debian、Ubuntu 和 openSUSE 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
+**注意：** Debian、Ubuntu、openSUSE 和 Manjaro 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
 
 ## Artix
 
@@ -92,6 +93,28 @@ atilo run devuan
 arm64 的 Devuan 镜像由第三方构建（PocketLinux 基础 rootfs，由 Devuan 软件包制作），因为 Devuan 自己的 Docker 镜像只有 amd64。
 
 已在 Termux 的 aarch64 上测试：pull 和 run 进入 Devuan GNU/Linux 6（excalibur）的 root 提示符，`apt update` 正常，`apt install hello` 后运行 `hello` 输出 Hello, world!。
+
+## Manjaro
+
+Manjaro ARM 使用 systemd，因此 systemctl 这类服务命令在这里无法使用。它使用 pacman 管理软件包。
+
+``` bash
+atilo pull manjaro
+atilo run manjaro
+```
+
+第一次使用 Manjaro 时，需要设置 pacman 密钥环。Manjaro ARM 的 rootfs 没有预置密钥环，因此安装后需要运行一次。请在 Manjaro 中的 root 提示符下运行这些命令：
+
+``` bash
+pacman-key --init
+pacman-key --populate archlinuxarm manjaro-arm manjaro
+```
+
+之后就可以像平常一样运行 `pacman -Syu` 并安装软件包。
+
+arm64 的镜像由 Manjaro ARM 项目构建（Manjaro ARM）。
+
+已在 Termux 的 aarch64 上测试：pull 和 run 进入 root 提示符。在 Manjaro 中手动运行这两个密钥环命令成功，`pacman -Syu` 同步成功，`pacman -S tree` 安装了 tree v2.1.0。
 
 ## Alpine
 

@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All eleven are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All twelve are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera and Adélie are updated so far. Devuan is tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie and Manjaro are updated so far. Devuan and Manjaro are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -66,6 +66,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Debian        |    √    |   √   |   √    |   √   |
 | Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
+| Manjaro       |    √    |   ×   |   ×    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
@@ -73,7 +74,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
-**Note:** Debian, Ubuntu and openSUSE use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
+**Note:** Debian, Ubuntu, openSUSE and Manjaro use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
 
 ## Artix
 
@@ -95,6 +96,28 @@ atilo run devuan
 The arm64 Devuan image is a third-party build (PocketLinux base rootfs, made from Devuan packages). Devuan's own Docker images are amd64 only.
 
 Tested on aarch64 in Termux: pull and run reached the root prompt in Devuan GNU/Linux 6 (excalibur), `apt update` worked, and `apt install hello` followed by `hello` printed Hello, world!.
+
+## Manjaro
+
+Manjaro ARM uses systemd, so service commands like systemctl do not work here. It uses pacman for packages.
+
+``` bash
+atilo pull manjaro
+atilo run manjaro
+```
+
+The first time you use Manjaro, set up the pacman keyring. The Manjaro ARM rootfs ships without the keyring set up, so this is needed once after install. Run these commands inside Manjaro, at the root prompt:
+
+``` bash
+pacman-key --init
+pacman-key --populate archlinuxarm manjaro-arm manjaro
+```
+
+Then `pacman -Syu` and install packages as normal.
+
+The arm64 image is a Manjaro ARM build from the Manjaro ARM project.
+
+Tested on aarch64 in Termux: pull and run reached the root prompt. Run by hand inside Manjaro, the two keyring commands worked, `pacman -Syu` synced, and `pacman -S tree` installed tree v2.1.0.
 
 ## Alpine
 
