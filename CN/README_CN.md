@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十四个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十五个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie、Manjaro、AlmaLinux 和 OpenMandriva 已更新。Devuan、Manjaro、AlmaLinux 和 OpenMandriva 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie、Manjaro、AlmaLinux、OpenMandriva 和 BredOS 已更新。Devuan、Manjaro、AlmaLinux、OpenMandriva 和 BredOS 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -60,6 +60,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | AlmaLinux     |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
 | Artix         |    √    |   ×   |   √    |   ×   |
+| bredos        |    √    |   ×   |   ×    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
 | Debian        |    √    |   √   |   √    |   √   |
 | Devuan        |    √    |   ×   |   ×    |   ×   |
@@ -73,7 +74,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
-**注意：** Debian、Ubuntu、openSUSE、Manjaro、AlmaLinux 和 OpenMandriva 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
+**注意：** Debian、Ubuntu、openSUSE、Manjaro、AlmaLinux、OpenMandriva 和 BredOS 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
 
 ## Artix
 
@@ -155,6 +156,28 @@ dnf install -y tree
 该镜像是 OpenMandriva ROME Rolling 25.06，来自官方的 openmandriva/minimal Docker 镜像。OpenMandriva 只提供 aarch64 服务器镜像，没有 aarch64 桌面 ISO。
 
 已在 Termux 的 aarch64 上测试：pull 和 run 进入 root 提示符（bash-5.2#），`dnf install -y tree` 安装了 tree，`tree --version` 输出 tree v2.3.2。
+
+## BredOS
+
+BredOS 使用 systemd，因此 systemctl 这类服务命令在这里无法使用。它基于 Arch，为 ARM 构建，使用 pacman 管理软件包。
+
+``` bash
+atilo pull bredos
+atilo run bredos
+```
+
+第一次使用 BredOS 时，需要手动设置 pacman 密钥环，和 Manjaro 一样。BredOS 的 rootfs 没有预置密钥环，因此重新拉取后需要运行一次。请在 BredOS 中的 root 提示符下运行这些命令：
+
+``` bash
+pacman-key --init
+pacman-key --populate bredos
+```
+
+之后就可以运行 `pacman -Sy` 并正常安装软件包。
+
+该镜像是 BredOS Rolling（2026-01-20），来自 Docker Hub 上官方的 bredos/bredos arm64 Docker 镜像。这个镜像有两层。Atilo 只使用第一层。第二层只添加用户 bred 和一个 locale。
+
+已在 Termux 的 aarch64 上测试：pull 和 run 进入 root 提示符。在 BredOS 中手动运行这两个密钥环命令成功，`pacman -Sy` 同步成功，tree 安装成功，`tree --version` 输出 tree v2.1.0。
 
 ## Alpine
 

@@ -61,3 +61,11 @@ Notes for each updated distro. All tests ran on aarch64 in Termux unless stated 
 - The URL file name has the build date 20261103, so it needs an update when Chimera refreshes.
 - Tested by hand on aarch64 in Termux with pull, run and apk update.
 - The rootfs has no bash by default, and its /bin/sh rejects --login, so Atilo installs bash during config.
+
+## BredOS
+
+- Version Rolling (2026-01-20), aarch64 only, tested on arm64.
+- Arch-based and built for ARM, with systemd and pacman.
+- Uses the official bredos/bredos arm64 Docker image from Docker Hub. The image has two layers. Atilo uses the first layer only. The second layer only adds user bred and a locale.
+- The pacman keyring setup is manual. After a fresh pull, run `pacman-key --init` and then `pacman-key --populate bredos`.
+- Tested on Tracy's Nokia XR20 (aarch64, Termux) on the entry from commit 138acfb: pull and run worked. The keyring commands ran clean. `pacman -Sy` worked, tree installed, and `tree --version` printed tree v2.1.0.
