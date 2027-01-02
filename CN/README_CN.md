@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十三个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十四个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie、Manjaro 和 AlmaLinux 已更新。Devuan、Manjaro 和 AlmaLinux 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie、Manjaro、AlmaLinux 和 OpenMandriva 已更新。Devuan、Manjaro、AlmaLinux 和 OpenMandriva 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -65,6 +65,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
 | Manjaro       |    √    |   ×   |   ×    |   ×   |
+| OpenMandriva  |    √    |   ×   |   ×    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
@@ -72,7 +73,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
-**注意：** Debian、Ubuntu、openSUSE、Manjaro 和 AlmaLinux 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
+**注意：** Debian、Ubuntu、openSUSE、Manjaro、AlmaLinux 和 OpenMandriva 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
 
 ## Artix
 
@@ -136,6 +137,25 @@ microdnf install -y tree
 
 已在 Termux 的 aarch64 上测试：pull 和 run 进入 AlmaLinux 10.3（Mauve Lion）的 root 提示符，`microdnf install -y tree` 安装了 tree，`tree --version` 输出 tree v2.1.0。
 
+## OpenMandriva
+
+OpenMandriva 使用 systemd，因此 systemctl 这类服务命令在这里无法使用。它使用 dnf 管理软件包。
+
+``` bash
+atilo pull openmandriva
+atilo run openmandriva
+```
+
+用 dnf 安装软件包，例如：
+
+``` bash
+dnf install -y tree
+```
+
+该镜像是 OpenMandriva ROME Rolling 25.06，来自官方的 openmandriva/minimal Docker 镜像。OpenMandriva 只提供 aarch64 服务器镜像，没有 aarch64 桌面 ISO。
+
+已在 Termux 的 aarch64 上测试：pull 和 run 进入 root 提示符（bash-5.2#），`dnf install -y tree` 安装了 tree，`tree --version` 输出 tree v2.3.2。
+
 ## Alpine
 
 自定义选项见[这里](https://github.com/Tracyorama/termux-keyboard-and-display)。
@@ -161,5 +181,5 @@ microdnf install -y tree
 3. [termux-keyboard-and-display](https://github.com/Tracyorama/termux-keyboard-and-display) - Termux 键盘和显示指南
 4. [gentoo-on-termux](https://github.com/Tracyorama/gentoo-on-termux) - Gentoo on Termux 指南
 5. [discordian-date-termux](https://github.com/Tracyorama/discordian-date-termux) - Termux 的 Discordian 日期工具
-6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Termux 的 Thelema 时间工具
+6. [thelematime-termux](https://github.com/Tracyorama/thelematime-termux) - Thelema 时间工具
 7. [thelematime](https://github.com/Tracyorama/thelematime) - Thelema 时间工具

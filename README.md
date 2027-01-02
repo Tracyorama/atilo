@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All thirteen are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All fourteen are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie, Manjaro and AlmaLinux are updated so far. Devuan, Manjaro and AlmaLinux are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie, Manjaro, AlmaLinux and OpenMandriva are updated so far. Devuan, Manjaro, AlmaLinux and OpenMandriva are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -68,6 +68,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Devuan        |    √    |   ×   |   ×    |   ×   |
 | Gentoo        |    √    |   √   |   √    |   √   |
 | Manjaro       |    √    |   ×   |   ×    |   ×   |
+| OpenMandriva  |    √    |   ×   |   ×    |   ×   |
 | openSUSE      |    √    |   ×   |   √    |   ×   |
 | Slackware     |    √    |   ×   |   ×    |   ×   |
 | Ubuntu        |    √    |   √   |   √    |   ×   |
@@ -75,7 +76,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
-**Note:** Debian, Ubuntu, openSUSE, Manjaro and AlmaLinux use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
+**Note:** Debian, Ubuntu, openSUSE, Manjaro, AlmaLinux and OpenMandriva use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
 
 ## Artix
 
@@ -138,6 +139,25 @@ microdnf install -y tree
 The first package command downloads the repo metadata, so it takes longer.
 
 Tested on aarch64 in Termux: pull and run reached the root prompt in AlmaLinux 10.3 (Mauve Lion), `microdnf install -y tree` installed tree, and `tree --version` printed tree v2.1.0.
+
+## OpenMandriva
+
+OpenMandriva uses systemd, so service commands like systemctl do not work here. It uses dnf for packages.
+
+``` bash
+atilo pull openmandriva
+atilo run openmandriva
+```
+
+Install packages with dnf, for example:
+
+``` bash
+dnf install -y tree
+```
+
+The image is OpenMandriva ROME Rolling 25.06 from the official openmandriva/minimal Docker image. OpenMandriva only offers an aarch64 server image. There is no aarch64 desktop ISO.
+
+Tested on aarch64 in Termux: pull and run reached the root prompt (bash-5.2#), `dnf install -y tree` installed tree, and `tree --version` printed tree v2.3.2.
 
 ## Alpine
 
