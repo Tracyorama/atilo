@@ -1,8 +1,8 @@
-> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All twelve are tested on aarch64 in Termux.
+> **Note:** This repo is a fork of YadominJinta/atilo. The original has not been maintained since 2021. I am rebuilding my copy for my own Termux setup, and for anyone who wants an easy way to install these distros. The distros have been updated, and some are replaced. All thirteen are tested on aarch64 in Termux.
 
 > **Updated distros**
 >
-> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie and Manjaro are updated so far. Devuan and Manjaro are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
+> Alpine, Artix, Gentoo, Debian, Devuan, Ubuntu, Void, openSUSE, Slackware, Chimera, Adélie, Manjaro and AlmaLinux are updated so far. Devuan, Manjaro and AlmaLinux are tested on aarch64 in Termux. See [NOTES.md](NOTES.md) for test notes on each distro. The Chinese copy has the same updates.
 
 # Atilo
 
@@ -60,6 +60,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 | Distribution  | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
 | Adélie        |    √    |   ×   |   ×    |   ×   |
+| AlmaLinux     |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
 | Artix         |    √    |   ×   |   √    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
@@ -74,7 +75,7 @@ Be patient. A sync and compiling packages can take a while, especially on a phon
 
 Adélie is still beta (1.0-beta6, Dec 2024). It was tested on aarch64 in Termux on Dec 31, 2026 with pull, run, apk update and apk add nano.
 
-**Note:** Debian, Ubuntu, openSUSE and Manjaro use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
+**Note:** Debian, Ubuntu, openSUSE, Manjaro and AlmaLinux use systemd. It does not start in Termux or in Atilo, so service commands like systemctl will not work here.
 
 ## Artix
 
@@ -118,6 +119,25 @@ Then `pacman -Syu` and install packages as normal.
 The arm64 image is a Manjaro ARM build from the Manjaro ARM project.
 
 Tested on aarch64 in Termux: pull and run reached the root prompt. Run by hand inside Manjaro, the two keyring commands worked, `pacman -Syu` synced, and `pacman -S tree` installed tree v2.1.0.
+
+## AlmaLinux
+
+AlmaLinux uses systemd, so service commands like systemctl do not work here. The minimal image uses microdnf for packages. It has no dnf or yum.
+
+``` bash
+atilo pull almalinux
+atilo run almalinux
+```
+
+Install packages with microdnf, for example:
+
+``` bash
+microdnf install -y tree
+```
+
+The first package command downloads the repo metadata, so it takes longer.
+
+Tested on aarch64 in Termux: pull and run reached the root prompt in AlmaLinux 10.3 (Mauve Lion), `microdnf install -y tree` installed tree, and `tree --version` printed tree v2.1.0.
 
 ## Alpine
 

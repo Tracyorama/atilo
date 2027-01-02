@@ -1,8 +1,8 @@
-> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十二个发行版都已在 Termux 的 aarch64 上测试。
+> **注意：** 本仓库是 YadominJinta/atilo 的副本。原仓库自 2021 年起不再维护。我正在为自己的 Termux 环境重建这个副本，也为任何想轻松安装这些发行版的人。发行版已更新，其中一些已替换。十三个发行版都已在 Termux 的 aarch64 上测试。
 
 > **已更新的发行版**
 >
-> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie 和 Manjaro 已更新。Devuan 和 Manjaro 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
+> 目前 Alpine、Artix、Gentoo、Debian、Devuan、Ubuntu、Void、openSUSE、Slackware、Chimera、Adélie、Manjaro 和 AlmaLinux 已更新。Devuan、Manjaro 和 AlmaLinux 已在 Termux 的 aarch64 上测试。每个发行版的测试记录见 [NOTES.md](../NOTES.md)。中文版也有相同的更新。
 
 # Atilo
 
@@ -57,6 +57,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 | 发行版        | aarch64 |  arm  | x86_64 | i686  |
 | ------------- | :-----: | :---: | :----: | :---: |
 | Adélie        |    √    |   ×   |   ×    |   ×   |
+| AlmaLinux     |    √    |   ×   |   ×    |   ×   |
 | Alpine        |    √    |   √   |   √    |   √   |
 | Artix         |    √    |   ×   |   √    |   ×   |
 | Chimera       |    √    |   ×   |   ×    |   ×   |
@@ -71,7 +72,7 @@ Gentoo 要求用户每天同步不要超过一次。同步过于频繁可能会�
 
 Adélie 仍处于测试阶段（1.0-beta6，2024 年 12 月）。2026 年 12 月 31 日在 Termux 的 aarch64 上测试了 pull、run、apk update 和 apk add nano。
 
-**注意：** Debian、Ubuntu、openSUSE 和 Manjaro 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
+**注意：** Debian、Ubuntu、openSUSE、Manjaro 和 AlmaLinux 使用 systemd。它不会在 Termux 或 Atilo 中启动，因此 systemctl 这类服务命令在这里无法使用。
 
 ## Artix
 
@@ -115,6 +116,25 @@ pacman-key --populate archlinuxarm manjaro-arm manjaro
 arm64 的镜像由 Manjaro ARM 项目构建（Manjaro ARM）。
 
 已在 Termux 的 aarch64 上测试：pull 和 run 进入 root 提示符。在 Manjaro 中手动运行这两个密钥环命令成功，`pacman -Syu` 同步成功，`pacman -S tree` 安装了 tree v2.1.0。
+
+## AlmaLinux
+
+AlmaLinux 使用 systemd，因此 systemctl 这类服务命令在这里无法使用。这个最小镜像使用 microdnf 管理软件包，没有 dnf 或 yum。
+
+``` bash
+atilo pull almalinux
+atilo run almalinux
+```
+
+用 microdnf 安装软件包，例如：
+
+``` bash
+microdnf install -y tree
+```
+
+第一次运行软件包命令会下载软件仓库的元数据，因此需要更长时间。
+
+已在 Termux 的 aarch64 上测试：pull 和 run 进入 AlmaLinux 10.3（Mauve Lion）的 root 提示符，`microdnf install -y tree` 安装了 tree，`tree --version` 输出 tree v2.1.0。
 
 ## Alpine
 
