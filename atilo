@@ -153,10 +153,14 @@ def pull_image(distro):
 def remove_image(distro):
     distro_path = atilo_home + distro
     print('Removing image '+ distro)
-    os.system('chmod -R 777 ' + distro_path)
-    os.system('rm -rf ' + distro_path)
+    if os.path.isdir(distro_path):
+        os.system('chmod -R 777 ' + distro_path)
+        os.system('rm -rf ' + distro_path)
     config = load_local()
-    del config[distro]
+    if distro in config:
+        del config[distro]
+    else:
+        print('Removed leftover files for ' + distro)
     with open(atilo_config,'w') as f:
         json.dump(config,indent=4,fp=f)
 
