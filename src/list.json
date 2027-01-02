@@ -11,7 +11,8 @@
         "chimera",
         "adelie",
         "devuan",
-        "manjaro"
+        "manjaro",
+        "almalinux"
     ],
     "update": "2026-12-31",
     "alpine": {
@@ -116,6 +117,14 @@
         "aarch64": "https://github.com/manjaro-arm/rootfs/releases/download/20261102/Manjaro-ARM-aarch64-latest.tar.gz",
         "check": "no",
         "zip": "gz",
+        "skip_dev": true
+    },
+    "almalinux": {
+        "version": "10.3 (Mauve Lion)",
+        "shell": "bash",
+        "aarch64": "https://registry-1.docker.io/v2/library/almalinux/blobs/sha256:ddaa208ab6f99be563ee2eb9d917036cf0430a2d1b358371fe11bb86da83d58c",
+        "check": "no",
+        "zip": "auto",
         "skip_dev": true
     }
 }
