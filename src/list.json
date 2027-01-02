@@ -12,7 +12,8 @@
         "adelie",
         "devuan",
         "manjaro",
-        "almalinux"
+        "almalinux",
+        "openmandriva"
     ],
     "update": "2026-12-31",
     "alpine": {
@@ -123,6 +124,14 @@
         "version": "10.3 (Mauve Lion)",
         "shell": "bash",
         "aarch64": "https://registry-1.docker.io/v2/library/almalinux/blobs/sha256:ddaa208ab6f99be563ee2eb9d917036cf0430a2d1b358371fe11bb86da83d58c",
+        "check": "no",
+        "zip": "auto",
+        "skip_dev": true
+    },
+    "openmandriva": {
+        "version": "25.06 (ROME) Rolling",
+        "shell": "bash",
+        "aarch64": "https://registry-1.docker.io/v2/openmandriva/minimal/blobs/sha256:5a3be0b5f0753ee6256bb007aa17baed21944923f4527db56c057bd404aba3d1",
         "check": "no",
         "zip": "auto",
         "skip_dev": true
